@@ -1,70 +1,39 @@
-# Organisation du groupe
+# Notre organisation
 
-Rendu prévu dimanche 20 décembre 2026 à 23 h 30, selon la consigne orale. Le groupe vérifie le lien de dépôt et les modalités finales auprès du professeur.
+Nous réalisons ce TP à trois, Yannick, Youssef et AMIN. Le rendu est prévu dimanche 20 décembre à 23 h 30. Nous avons réparti le travail par sujet, avec un test commun pour vérifier que les différentes parties fonctionnent ensemble.
 
-## Yannick
+## Répartition du travail
 
-Branche `yannick-gouvernance`.
+| Membre | Partie prise en charge | Contribution au rendu |
+|---|---|---|
+| Yannick | Gouvernance et stratégie | Objectifs métier, analyse des risques, responsabilités et assemblage du rapport |
+| Youssef | Agent et modèle IA | Skill, génération structurée, orchestration et essais du modèle |
+| AMIN | Notion et Streamlit | Six bases reliées, cockpit, décisions humaines et captures |
 
-- Créer le dépôt GitHub privé et inviter Youssef et AMIN avec leurs identifiants GitHub.
-- Justifier les objectifs métier, les risques prioritaires et les mesures proposées.
-- Vérifier les sources réglementaires et distinguer exigences légales et objectifs internes.
-- Expliquer la place du relecteur et les limites de l’agent.
-- Assembler le rapport de 3 à 5 pages à partir des contributions du groupe.
-- Vérifier le dossier final, son accès par le correcteur et le dépôt.
+Nous utilisons les branches `yannick-gouvernance`, `youssef-agent` et `amin-cockpit-notion`. La branche `main` regroupe les versions relues. Nos changements passent par une pull request et une relecture par un autre membre.
 
-## Youssef
+Youssef et AMIN partagent le même schéma JSON et les mêmes noms de propriétés Notion. Nous nous prévenons avant de modifier ces éléments, car un changement peut affecter les deux parties. Nous conservons les clés API dans les fichiers locaux `.env`.
 
-Branche `youssef-agent`.
+## Nos étapes avant le rendu
 
-- Lire et ajuster `.agents/skills/total-data-security-audit/SKILL.md`.
-- Reprendre `src/agent.ts` et `src/schema.ts`, connecter un modèle réel et tester les sorties structurées.
-- Vérifier les quatre axes Data Security et les limites de l’analyse.
-- Tester l’outil de publication avec AMIN.
-- Fournir la preuve de génération et une courte explication de l’architecture pour le rapport.
+| Date | Étape |
+|---|---|
+| Jeudi 17 décembre | Connexion au modèle, premiers échanges entre agents et questions au professeur |
+| Vendredi 18 décembre | Parcours complet avec la revue humaine et Notion |
+| Samedi 19 décembre | Tests communs, captures et rédaction |
+| Dimanche 20 décembre | Relecture du rapport et dépôt avant 23 h 30 |
 
-## AMIN
+Pour la démonstration, Yannick présente le risque retenu et son impact métier. Youssef montre les échanges entre les agents et l’exigence proposée. AMIN réalise la correction ou le rejet, puis vérifie la même décision dans Notion et dans le JSON. Nous relisons ensemble le parcours pour pouvoir expliquer les choix techniques et les arbitrages.
 
-Branche `amin-cockpit-notion`.
+## Travail partagé sur GitHub
 
-- Configurer une intégration API Notion et une page dédiée au TP.
-- Vérifier `src/bootstrap.ts`, `src/notion.ts` et la création des six bases reliées.
-- Reprendre `app.py` et vérifier les quatre vues.
-- Tester les trois décisions, le commentaire obligatoire pour rejet et la synchronisation.
-- Capturer les six bases, les quatre vues et le parcours de correction ou rejet.
-
-## Coordination GitHub
-
-Le propriétaire invite les deux autres membres avec un accès permettant de contribuer au code. Chaque membre crée ou utilise sa branche, pousse régulièrement et ouvre une pull request vers `main`. Un autre membre relit les changements avant leur intégration. Le groupe évite les modifications simultanées du même fichier.
-
-Youssef et AMIN se coordonnent sur `src/schema.ts`, `src/notion.ts`, les propriétés Notion et le format du JSON. Tout changement de format doit être communiqué avant intégration.
-
-Pour démarrer après avoir accepté l’invitation, cloner le dépôt depuis son bouton Code, puis utiliser sa branche.
+Après acceptation de l’invitation, nous clonons le dépôt et récupérons notre branche.
 
 ```bash
-git switch main
-git pull
-git switch -c NOM-DE-SA-BRANCHE
+git clone https://github.com/shamir777S/totalenergies-agent-cyber.git
+cd totalenergies-agent-cyber
+git fetch origin
+git switch yannick-gouvernance
 ```
 
-Si la branche existe déjà sur GitHub, utiliser `git fetch` puis `git switch NOM-DE-SA-BRANCHE`.
-
-Avant une pull request, lancer `npm run check` et `npm test`. Les dépendances restent installées localement. Les clés API ne sont jamais partagées dans GitHub ou dans une capture.
-
-## Calendrier proposé
-
-| Échéance | Résultat attendu |
-|---|---|
-| Mardi 15 décembre | Accès GitHub, installation locale et accord sur le format des données |
-| Jeudi 17 décembre | Agent et Notion connectés, questions restantes posées au professeur |
-| Vendredi 18 décembre | Parcours complet fonctionnel avec un modèle réel |
-| Samedi 19 décembre | Tests communs, captures réelles et contributions au rapport |
-| Dimanche 20 décembre | Relecture commune, archive et dépôt avant 23 h 30 |
-
-## Démonstration commune
-
-Yannick présente le risque et son impact métier. Youssef lance la génération et montre la proposition À valider. AMIN effectue une correction ou un rejet, puis montre la même exigence dans Notion et dans le JSON. Chacun doit pouvoir expliquer le parcours complet.
-
-## État de départ
-
-Le code et les données pédagogiques sont préparés. Le mode démonstration utilise un modèle simulé. La création dans un vrai espace Notion, la connexion au modèle réel, les captures et le rapport doivent encore être réalisés et vérifiés par le groupe.
+Le nom de la dernière commande correspond à la branche de chacun. Nous exécutons `npm run check` et `npm test` avant de proposer une intégration. Pour la démonstration finale, une seule machine porte le jeu de données et la connexion Notion afin de garder une version cohérente des décisions.
