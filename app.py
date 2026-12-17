@@ -21,7 +21,7 @@ def api(path, method='GET', payload=None):
     response = requests.request(
         method, BASE_URL + path, json=payload,
         headers={'Authorization': f"Bearer {os.getenv('SERVICE_TOKEN', '')}"},
-        timeout=200,
+        timeout=780,
     )
     result = response.json()
     if not response.ok:
@@ -182,6 +182,19 @@ elif view == 'Validation humaine':
             refresh()
         except (requests.RequestException, ValueError) as error:
             st.error(str(error))
+    if row.get('echanges_agents'):
+        st.write('**Échanges entre les trois agents**')
+        st.caption(f"Exécution {row['execution_id']} · Modèle {row.get('modele', '')}")
+        for message in row['echanges_agents']:
+            with st.expander(f"{message['emetteur']} → {message['destinataire']} · {message['role']} · {message['duree_ms'] / 1000:.1f} s"):
+                st.write('Entrée reçue')
+                st.json(message['entree'])
+                st.write('Réponse transmise')
+                st.json(message['sortie'])
+                st.caption(f"{message['debut']} → {message['fin']}")
+        st.write('**Avis de l’agent de contrôle**')
+        st.json(row.get('controle_agent', {}))
+        st.download_button('Télécharger les échanges des agents', json.dumps(row['echanges_agents'], ensure_ascii=False, indent=2), file_name=f"echanges-{row['id']}.json", mime='application/json')
     st.write('**Entrée locale dans veille_ds.json**')
     st.json({key: row.get(key) for key in ['id', 'libelle', 'statut', 'commentaire_relecteur', 'relecteur', 'revision', 'sync_statut', 'notion_page_id', 'skill_sha256']})
     if row.get('notion_url'):

@@ -7,7 +7,8 @@
     "start": "node --import tsx src/server.ts",
     "notion:setup": "node --import tsx src/bootstrap.ts",
     "check": "tsc --noEmit",
-    "test": "node --import tsx --test tests/*.test.ts"
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:live": "node --import tsx src/run-live.ts"
   },
   "dependencies": {
     "ai": "5.0.299",
