@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+*.lock.pid
+*.log
+.DS_Store
+.env.*
+!.env.example
+venv/
+*.tmp
+notion_ids.json
+veille_ds.json.lock/
