@@ -22,6 +22,10 @@ test('génération SDK, correction humaine, reprise et refus des décisions inva
     assert.equal(draft.sync_statut, 'Local');
     assert.equal(draft.skill_sha256.length, 64);
     assert.equal(Object.keys(draft.axes).length, 4);
+    assert.equal(draft.echanges_agents.length, 3);
+    assert.deepEqual(draft.echanges_agents[1].entree.veille, draft.echanges_agents[0].sortie);
+    assert.deepEqual(draft.echanges_agents[2].entree.proposition, draft.echanges_agents[1].sortie);
+    assert.equal(draft.echanges_agents[2].destinataire, 'Relecteur humain');
     assert.equal(result.tool_error, '');
     const retry = await analyse('TXT-001', 'test-generation-001');
     assert.equal(retry.exigence.id, draft.id);
