@@ -1,0 +1,282 @@
+{
+  "exigence": {
+    "libelle": "Exigence de revue et d'adéquation des protocoles de sécurité pour l'environnement pédagogique de Data Lake sismique et de R&D IA",
+    "statut": "À valider",
+    "gravite": "Moyenne",
+    "objectif_metier": "Assurer la protection des données sensibles dans un environnement pédagogique, respecter les obligations de continuité et de sécurité pour les usages IA autorisés.",
+    "responsable": "Responsable de la Sécurité des Données (DSI)",
+    "delai_jours": 90,
+    "preuve_attendue": "Rapport de revue métier confirmant l'adéquation des protocoles de sécurité à l'environnement pédagogique et aux obligations de continuité.",
+    "axes": {
+      "stockage": {
+        "conclusion": "Non établi",
+        "justification": "Le cas pédagogique ne comporte pas d'exposition réelle de TotalEnergies, donc pas de stockage de données sensibles à protéger.",
+        "mesure": "Aucune mesure à prendre."
+      },
+      "acces_iam": {
+        "conclusion": "Non établi",
+        "justification": "L'éditeur conteste la gravité de la vulnérabilité, considérant Ray comme un outil réservé à un réseau de confiance. Aucune exposition réelle de TotalEnergies n'est confirmée.",
+        "mesure": "Aucune mesure à prendre."
+      },
+      "chiffrement": {
+        "conclusion": "Non établi",
+        "justification": "L'absence d'exposition réelle de TotalEnergies et la contestation de la gravité de la vulnérabilité ne permettent pas de définir un besoin de chiffrement.",
+        "mesure": "Aucune mesure à prendre."
+      },
+      "exfiltration": {
+        "conclusion": "Non établi",
+        "justification": "L'absence d'exposition réelle de TotalEnergies et la contestation de la gravité de la vulnérabilité ne permettent pas de définir un besoin de contrôle d'exfiltration.",
+        "mesure": "Aucune mesure à prendre."
+      }
+    },
+    "applicabilite": "Non établie",
+    "limites": [
+      "La vulnérabilité est liée à Ray, un outil de calcul, mais l'application dans un environnement pédagogique ne constitue pas une exposition réelle de TotalEnergies.",
+      "La qualification de la vulnérabilité est contestée par l'éditeur, nécessitant une revue métier pour valider l'impact réel.",
+      "Le cas pédagogique implique un Data Lake sismique et une plateforme IA de R&D, sans lien direct avec TotalEnergies."
+    ],
+    "echanges_agents": [
+      {
+        "execution_id": "7c9a3f31-434e-458f-9856-7f2ae6988507",
+        "emetteur": "Veille",
+        "destinataire": "Data Security",
+        "role": "Qualification de la source",
+        "debut": "2026-12-17T16:01:40.502Z",
+        "fin": "2026-12-17T16:02:31.635Z",
+        "duree_ms": 51133,
+        "modele": "qwen3:4b",
+        "entree": {
+          "source": {
+            "id": "TXT-001",
+            "libelle": "Ray et CVE-2023-48022 — exposition des interfaces de calcul",
+            "nature": "CVE",
+            "gravite": "Critique",
+            "url": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2",
+            "date": "2023-11-16",
+            "contenu": "La CVE-2023-48022 concerne la possibilité de soumettre du code via l’API jobs de Ray sans authentification. La qualification de vulnérabilité est contestée par l’éditeur, qui réserve Ray à un réseau de confiance. Vérifier la version, les interfaces et le modèle de déploiement. Dans le scénario pédagogique, un cluster de R&D utilise Ray et accède à un Data Lake sismique. Aucune exposition réelle de TotalEnergies n’est affirmée."
+          },
+          "contexte": {
+            "entreprise": "TotalEnergies — cas pédagogique",
+            "classification": "Données synthétiques uniquement",
+            "perimetre": "Data Lake sismique, plateforme IA de R&D et cas Smart Grid fictifs",
+            "hypothese_oiv": "Qualification fournie par le TP, sans inventaire des systèmes réels",
+            "echelle_risque": "Vraisemblance et impact de 1 à 5. Score indicatif V × I. Une revue métier est nécessaire.",
+            "budget": "92 000 € estimatifs pour quatre lots. Montants pédagogiques à faire chiffrer.",
+            "strategie": "Protéger le patrimoine de données, maintenir la continuité et permettre les usages IA autorisés."
+          }
+        },
+        "sortie": {
+          "source_id": "TXT-001",
+          "synthese": "La CVE-2023-48022 concerne une vulnérabilité critique dans Ray permettant d'exposer des interfaces de calcul sans authentification. L'éditeur conteste la gravité de la vulnérabilité, considérant Ray comme un outil réservé à un réseau de confiance. Le contenu est un cas pédagogique concernant un Data Lake sismique et une plateforme IA de R&D, sans lien direct avec TotalEnergies. Aucune exposition réelle de TotalEnergies n'est confirmée.",
+          "faits": [
+            "La CVE-2023-48022 est une vulnérabilité critique dans Ray permettant d'exposer des interfaces de calcul sans authentification.",
+            "L'éditeur conteste la gravité de la vulnérabilité, considérant Ray comme un outil réservé à un réseau de confiance.",
+            "Le cas pédagogique implique un Data Lake sismique et une plateforme IA de R&D, sans lien direct avec TotalEnergies.",
+            "Aucune exposition réelle de TotalEnergies n'est confirmée."
+          ],
+          "verification_applicabilite": "La vulnérabilité est liée à Ray, un outil de calcul, mais l'application dans un environnement pédagogique ne constitue pas une exposition réelle de TotalEnergies. La qualification de la vulnérabilité est contestée par l'éditeur, nécessitant une revue métier pour valider l'impact réel.",
+          "donnees_concernees": [
+            "Ray",
+            "CVE-2023-48022",
+            "Data Lake sismique",
+            "Plateforme IA de R&D"
+          ]
+        },
+        "tokens_entree": 497,
+        "tokens_sortie": 412
+      },
+      {
+        "execution_id": "7c9a3f31-434e-458f-9856-7f2ae6988507",
+        "emetteur": "Data Security",
+        "destinataire": "Contrôle",
+        "role": "Proposition d’exigence",
+        "debut": "2026-12-17T16:02:31.636Z",
+        "fin": "2026-12-17T16:04:59.610Z",
+        "duree_ms": 147974,
+        "modele": "qwen3:4b",
+        "entree": {
+          "veille": {
+            "source_id": "TXT-001",
+            "synthese": "La CVE-2023-48022 concerne une vulnérabilité critique dans Ray permettant d'exposer des interfaces de calcul sans authentification. L'éditeur conteste la gravité de la vulnérabilité, considérant Ray comme un outil réservé à un réseau de confiance. Le contenu est un cas pédagogique concernant un Data Lake sismique et une plateforme IA de R&D, sans lien direct avec TotalEnergies. Aucune exposition réelle de TotalEnergies n'est confirmée.",
+            "faits": [
+              "La CVE-2023-48022 est une vulnérabilité critique dans Ray permettant d'exposer des interfaces de calcul sans authentification.",
+              "L'éditeur conteste la gravité de la vulnérabilité, considérant Ray comme un outil réservé à un réseau de confiance.",
+              "Le cas pédagogique implique un Data Lake sismique et une plateforme IA de R&D, sans lien direct avec TotalEnergies.",
+              "Aucune exposition réelle de TotalEnergies n'est confirmée."
+            ],
+            "verification_applicabilite": "La vulnérabilité est liée à Ray, un outil de calcul, mais l'application dans un environnement pédagogique ne constitue pas une exposition réelle de TotalEnergies. La qualification de la vulnérabilité est contestée par l'éditeur, nécessitant une revue métier pour valider l'impact réel.",
+            "donnees_concernees": [
+              "Ray",
+              "CVE-2023-48022",
+              "Data Lake sismique",
+              "Plateforme IA de R&D"
+            ]
+          },
+          "source_reference": {
+            "id": "TXT-001",
+            "url": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2"
+          },
+          "contexte": {
+            "entreprise": "TotalEnergies — cas pédagogique",
+            "classification": "Données synthétiques uniquement",
+            "perimetre": "Data Lake sismique, plateforme IA de R&D et cas Smart Grid fictifs",
+            "hypothese_oiv": "Qualification fournie par le TP, sans inventaire des systèmes réels",
+            "echelle_risque": "Vraisemblance et impact de 1 à 5. Score indicatif V × I. Une revue métier est nécessaire.",
+            "budget": "92 000 € estimatifs pour quatre lots. Montants pédagogiques à faire chiffrer.",
+            "strategie": "Protéger le patrimoine de données, maintenir la continuité et permettre les usages IA autorisés."
+          }
+        },
+        "sortie": {
+          "libelle": "Exigence de revue et d'adéquation des protocoles de sécurité pour l'environnement pédagogique de Data Lake sismique et de R&D IA",
+          "statut": "À valider",
+          "gravite": "Moyenne",
+          "objectif_metier": "Assurer la protection des données sensibles dans un environnement pédagogique, respecter les obligations de continuité et de sécurité pour les usages IA autorisés.",
+          "responsable": "Responsable de la Sécurité des Données (DSI)",
+          "delai_jours": 90,
+          "preuve_attendue": "Rapport de revue métier confirmant l'adéquation des protocoles de sécurité à l'environnement pédagogique et aux obligations de continuité.",
+          "axes": {
+            "stockage": {
+              "conclusion": "Non établi",
+              "justification": "Le cas pédagogique ne comporte pas d'exposition réelle de TotalEnergies, donc pas de stockage de données sensibles à protéger.",
+              "mesure": "Aucune mesure à prendre."
+            },
+            "acces_iam": {
+              "conclusion": "Non établi",
+              "justification": "L'éditeur conteste la gravité de la vulnérabilité, considérant Ray comme un outil réservé à un réseau de confiance. Aucune exposition réelle de TotalEnergies n'est confirmée.",
+              "mesure": "Aucune mesure à prendre."
+            },
+            "chiffrement": {
+              "conclusion": "Non établi",
+              "justification": "L'absence d'exposition réelle de TotalEnergies et la contestation de la gravité de la vulnérabilité ne permettent pas de définir un besoin de chiffrement.",
+              "mesure": "Aucune mesure à prendre."
+            },
+            "exfiltration": {
+              "conclusion": "Non établi",
+              "justification": "L'absence d'exposition réelle de TotalEnergies et la contestation de la gravité de la vulnérabilité ne permettent pas de définir un besoin de contrôle d'exfiltration.",
+              "mesure": "Aucune mesure à prendre."
+            }
+          },
+          "applicabilite": "Non établie",
+          "limites": [
+            "La vulnérabilité est liée à Ray, un outil de calcul, mais l'application dans un environnement pédagogique ne constitue pas une exposition réelle de TotalEnergies.",
+            "La qualification de la vulnérabilité est contestée par l'éditeur, nécessitant une revue métier pour valider l'impact réel.",
+            "Le cas pédagogique implique un Data Lake sismique et une plateforme IA de R&D, sans lien direct avec TotalEnergies."
+          ]
+        },
+        "tokens_entree": 1369,
+        "tokens_sortie": 662
+      },
+      {
+        "execution_id": "7c9a3f31-434e-458f-9856-7f2ae6988507",
+        "emetteur": "Contrôle",
+        "destinataire": "Relecteur humain",
+        "role": "Relecture de la proposition",
+        "debut": "2026-12-17T16:04:59.611Z",
+        "fin": "2026-12-17T16:06:27.711Z",
+        "duree_ms": 88100,
+        "modele": "qwen3:4b",
+        "entree": {
+          "veille": {
+            "source_id": "TXT-001",
+            "synthese": "La CVE-2023-48022 concerne une vulnérabilité critique dans Ray permettant d'exposer des interfaces de calcul sans authentification. L'éditeur conteste la gravité de la vulnérabilité, considérant Ray comme un outil réservé à un réseau de confiance. Le contenu est un cas pédagogique concernant un Data Lake sismique et une plateforme IA de R&D, sans lien direct avec TotalEnergies. Aucune exposition réelle de TotalEnergies n'est confirmée.",
+            "faits": [
+              "La CVE-2023-48022 est une vulnérabilité critique dans Ray permettant d'exposer des interfaces de calcul sans authentification.",
+              "L'éditeur conteste la gravité de la vulnérabilité, considérant Ray comme un outil réservé à un réseau de confiance.",
+              "Le cas pédagogique implique un Data Lake sismique et une plateforme IA de R&D, sans lien direct avec TotalEnergies.",
+              "Aucune exposition réelle de TotalEnergies n'est confirmée."
+            ],
+            "verification_applicabilite": "La vulnérabilité est liée à Ray, un outil de calcul, mais l'application dans un environnement pédagogique ne constitue pas une exposition réelle de TotalEnergies. La qualification de la vulnérabilité est contestée par l'éditeur, nécessitant une revue métier pour valider l'impact réel.",
+            "donnees_concernees": [
+              "Ray",
+              "CVE-2023-48022",
+              "Data Lake sismique",
+              "Plateforme IA de R&D"
+            ]
+          },
+          "source": {
+            "id": "TXT-001",
+            "libelle": "Ray et CVE-2023-48022 — exposition des interfaces de calcul",
+            "nature": "CVE",
+            "gravite": "Critique",
+            "url": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2",
+            "date": "2023-11-16",
+            "contenu": "La CVE-2023-48022 concerne la possibilité de soumettre du code via l’API jobs de Ray sans authentification. La qualification de vulnérabilité est contestée par l’éditeur, qui réserve Ray à un réseau de confiance. Vérifier la version, les interfaces et le modèle de déploiement. Dans le scénario pédagogique, un cluster de R&D utilise Ray et accède à un Data Lake sismique. Aucune exposition réelle de TotalEnergies n’est affirmée."
+          },
+          "proposition": {
+            "libelle": "Exigence de revue et d'adéquation des protocoles de sécurité pour l'environnement pédagogique de Data Lake sismique et de R&D IA",
+            "statut": "À valider",
+            "gravite": "Moyenne",
+            "objectif_metier": "Assurer la protection des données sensibles dans un environnement pédagogique, respecter les obligations de continuité et de sécurité pour les usages IA autorisés.",
+            "responsable": "Responsable de la Sécurité des Données (DSI)",
+            "delai_jours": 90,
+            "preuve_attendue": "Rapport de revue métier confirmant l'adéquation des protocoles de sécurité à l'environnement pédagogique et aux obligations de continuité.",
+            "axes": {
+              "stockage": {
+                "conclusion": "Non établi",
+                "justification": "Le cas pédagogique ne comporte pas d'exposition réelle de TotalEnergies, donc pas de stockage de données sensibles à protéger.",
+                "mesure": "Aucune mesure à prendre."
+              },
+              "acces_iam": {
+                "conclusion": "Non établi",
+                "justification": "L'éditeur conteste la gravité de la vulnérabilité, considérant Ray comme un outil réservé à un réseau de confiance. Aucune exposition réelle de TotalEnergies n'est confirmée.",
+                "mesure": "Aucune mesure à prendre."
+              },
+              "chiffrement": {
+                "conclusion": "Non établi",
+                "justification": "L'absence d'exposition réelle de TotalEnergies et la contestation de la gravité de la vulnérabilité ne permettent pas de définir un besoin de chiffrement.",
+                "mesure": "Aucune mesure à prendre."
+              },
+              "exfiltration": {
+                "conclusion": "Non établi",
+                "justification": "L'absence d'exposition réelle de TotalEnergies et la contestation de la gravité de la vulnérabilité ne permettent pas de définir un besoin de contrôle d'exfiltration.",
+                "mesure": "Aucune mesure à prendre."
+              }
+            },
+            "applicabilite": "Non établie",
+            "limites": [
+              "La vulnérabilité est liée à Ray, un outil de calcul, mais l'application dans un environnement pédagogique ne constitue pas une exposition réelle de TotalEnergies.",
+              "La qualification de la vulnérabilité est contestée par l'éditeur, nécessitant une revue métier pour valider l'impact réel.",
+              "Le cas pédagogique implique un Data Lake sismique et une plateforme IA de R&D, sans lien direct avec TotalEnergies."
+            ]
+          }
+        },
+        "sortie": {
+          "avis": "Réserves à examiner",
+          "justification": "La proposition soulève une exigence de revue et d'adéquation des protocoles de sécurité pour un environnement pédagogique, mais elle repose sur des éléments non confirmés. L'absence d'exposition réelle de TotalEnergies et la contestation de la gravité de la vulnérabilité par l'éditeur rend indépendante l'application de mesures de sécurité. La vulnérabilité est liée à Ray, un outil de calcul, et l'usage pédagogique ne constitue pas une exposition réelle. Les axes de sécurité (stockage, accès IAM, chiffrement, exfiltration) ne sont pas établis en l'absence de données concrètes. Une revue métier est nécessaire pour valider l'impact réel sur TotalEnergies.",
+          "points_a_verifier": [
+            "Confirmation d'une exposition directe de TotalEnergies via le Data Lake sismique et la plateforme IA de R&D",
+            "Évaluation de l'impact réel de la vulnérabilité CVE-2023-48022 sur l'environnement pédagogique de TotalEnergies",
+            "Validation de l'adéquation des protocoles de sécurité à l'usage pédagogique et aux obligations de continuité et de sécurité"
+          ]
+        },
+        "tokens_entree": 1291,
+        "tokens_sortie": 322
+      }
+    ],
+    "controle_agent": {
+      "avis": "Réserves à examiner",
+      "justification": "La proposition soulève une exigence de revue et d'adéquation des protocoles de sécurité pour un environnement pédagogique, mais elle repose sur des éléments non confirmés. L'absence d'exposition réelle de TotalEnergies et la contestation de la gravité de la vulnérabilité par l'éditeur rend indépendante l'application de mesures de sécurité. La vulnérabilité est liée à Ray, un outil de calcul, et l'usage pédagogique ne constitue pas une exposition réelle. Les axes de sécurité (stockage, accès IAM, chiffrement, exfiltration) ne sont pas établis en l'absence de données concrètes. Une revue métier est nécessaire pour valider l'impact réel sur TotalEnergies.",
+      "points_a_verifier": [
+        "Confirmation d'une exposition directe de TotalEnergies via le Data Lake sismique et la plateforme IA de R&D",
+        "Évaluation de l'impact réel de la vulnérabilité CVE-2023-48022 sur l'environnement pédagogique de TotalEnergies",
+        "Validation de l'adéquation des protocoles de sécurité à l'usage pédagogique et aux obligations de continuité et de sécurité"
+      ]
+    },
+    "execution_id": "7c9a3f31-434e-458f-9856-7f2ae6988507",
+    "modele": "qwen3:4b",
+    "id": "EXG-3c34b8b4",
+    "textes": [
+      "TXT-001"
+    ],
+    "libelle_initial": "Exigence de revue et d'adéquation des protocoles de sécurité pour l'environnement pédagogique de Data Lake sismique et de R&D IA",
+    "generation_key": "742bbe04-91bb-45ef-af24-9b167dbdcb60",
+    "revision": 0,
+    "commentaire_relecteur": "",
+    "relecteur": "",
+    "origine": "SDK Vercel — modèle réel",
+    "skill_sha256": "329731f73c46fd69dd48cbeff3ac9b1fcfd71875f4bfb018cf2ac1c8e805b3fd",
+    "cree_le": "2026-12-17T16:06:27.724Z",
+    "sync_statut": "Local"
+  },
+  "tool_error": ""
+}

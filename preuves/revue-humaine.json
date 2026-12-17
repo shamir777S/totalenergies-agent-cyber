@@ -1,0 +1,538 @@
+{
+  "exigence": {
+    "libelle": "Vérifier sous 48 heures l’exposition des interfaces Ray, restreindre les flux au réseau de calcul autorisé et revoir les droits du compte de service sur le Data Lake. Faire valider toute modification par le responsable de production.",
+    "statut": "Corrigée",
+    "gravite": "Moyenne",
+    "objectif_metier": "Protéger les données sensibles du Data Lake sismique et assurer la sécurité des interfaces de calcul de Ray",
+    "responsable": "Responsable Sécurité des Systèmes d'Information",
+    "delai_jours": 30,
+    "preuve_attendue": "Validation par le juridique de l'absence d'exposition réelle et confirmation de l'application du régime NIS2",
+    "axes": {
+      "stockage": {
+        "conclusion": "À confirmer",
+        "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+        "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+      },
+      "acces_iam": {
+        "conclusion": "À confirmer",
+        "justification": "La vulnérabilité permet d'accéder à des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+        "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+      },
+      "chiffrement": {
+        "conclusion": "À confirmer",
+        "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+        "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+      },
+      "exfiltration": {
+        "conclusion": "À confirmer",
+        "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+        "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+      }
+    },
+    "applicabilite": "À valider par le juridique",
+    "limites": [
+      "La vulnérabilité est contestée par l'éditeur de Ray",
+      "L'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+      "Les données sismiques restent hors du périmètre de ce TP",
+      "Les mesures proposées sont des propositions pédagogiques et non des mesures réelles"
+    ],
+    "echanges_agents": [
+      {
+        "execution_id": "f8337f50-96ca-48c6-8e93-627021d4c29d",
+        "emetteur": "Veille",
+        "destinataire": "Data Security",
+        "role": "Qualification de la source",
+        "debut": "2026-12-17T17:00:38.217Z",
+        "fin": "2026-12-17T17:01:12.896Z",
+        "duree_ms": 34679,
+        "modele": "qwen3:4b",
+        "entree": {
+          "source": {
+            "id": "TXT-001",
+            "libelle": "Ray et CVE-2023-48022 — exposition des interfaces de calcul",
+            "nature": "CVE",
+            "gravite": "Critique",
+            "url": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2",
+            "date": "2023-11-16",
+            "contenu": "La CVE-2023-48022 concerne la possibilité de soumettre du code via l’API jobs de Ray sans authentification. La qualification de vulnérabilité est contestée par l’éditeur, qui réserve Ray à un réseau de confiance. Vérifier la version, les interfaces et le modèle de déploiement. Dans le scénario pédagogique, un cluster de R&D utilise Ray et accède à un Data Lake sismique. Aucune exposition réelle de TotalEnergies n’est affirmée."
+          },
+          "contexte": {
+            "entreprise": "TotalEnergies — cas pédagogique",
+            "classification": "Données synthétiques uniquement",
+            "perimetre": "Data Lake sismique, plateforme IA de R&D et cas Smart Grid fictifs",
+            "hypothese_oiv": "Qualification fournie par le TP, sans inventaire des systèmes réels",
+            "echelle_risque": "Vraisemblance et impact de 1 à 5. Score indicatif V × I. Une revue métier est nécessaire.",
+            "budget": "92 000 € estimatifs pour quatre lots. Montants pédagogiques à faire chiffrer.",
+            "strategie": "Protéger le patrimoine de données, maintenir la continuité et permettre les usages IA autorisés."
+          }
+        },
+        "sortie": {
+          "source_id": "TXT-001",
+          "synthese": "CVE-2023-48022: vulnérabilité critique dans Ray permettant d’exposer des interfaces de calcul sans authentification.",
+          "faits": [
+            "CVE-2023-48022 est une vulnérabilité critique dans Ray.",
+            "La vulnérabilité permet de soumettre du code via l’API jobs sans authentification.",
+            "L’éditeur de Ray conteste la gravité de la vulnérabilité, la considérant comme une exposition de réseau de confiance.",
+            "Le scénario pédagogique implique un cluster de R&D utilisant Ray et accédant à un Data Lake sismique.",
+            "Aucune exposition réelle de TotalEnergies sur ce périmètre n’est confirmée."
+          ],
+          "verification_applicabilite": "Vérifier la version de Ray, les interfaces et le modèle de déploiement. Confirmer l’absence d’exposition réelle de TotalEnergies sur le Data Lake sismique.",
+          "donnees_concernees": [
+            "API jobs de Ray",
+            "Data Lake sismique",
+            "Plateforme IA de R&D",
+            "Smart Grid (cas fictif)"
+          ]
+        },
+        "tokens_entree": 560,
+        "tokens_sortie": 299
+      },
+      {
+        "execution_id": "f8337f50-96ca-48c6-8e93-627021d4c29d",
+        "emetteur": "Data Security",
+        "destinataire": "Contrôle",
+        "role": "Proposition d’exigence",
+        "debut": "2026-12-17T17:01:12.897Z",
+        "fin": "2026-12-17T17:03:24.737Z",
+        "duree_ms": 131840,
+        "modele": "qwen3:4b",
+        "entree": {
+          "veille": {
+            "source_id": "TXT-001",
+            "synthese": "CVE-2023-48022: vulnérabilité critique dans Ray permettant d’exposer des interfaces de calcul sans authentification.",
+            "faits": [
+              "CVE-2023-48022 est une vulnérabilité critique dans Ray.",
+              "La vulnérabilité permet de soumettre du code via l’API jobs sans authentification.",
+              "L’éditeur de Ray conteste la gravité de la vulnérabilité, la considérant comme une exposition de réseau de confiance.",
+              "Le scénario pédagogique implique un cluster de R&D utilisant Ray et accédant à un Data Lake sismique.",
+              "Aucune exposition réelle de TotalEnergies sur ce périmètre n’est confirmée."
+            ],
+            "verification_applicabilite": "Vérifier la version de Ray, les interfaces et le modèle de déploiement. Confirmer l’absence d’exposition réelle de TotalEnergies sur le Data Lake sismique.",
+            "donnees_concernees": [
+              "API jobs de Ray",
+              "Data Lake sismique",
+              "Plateforme IA de R&D",
+              "Smart Grid (cas fictif)"
+            ]
+          },
+          "source_reference": {
+            "id": "TXT-001",
+            "url": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2"
+          },
+          "contexte": {
+            "entreprise": "TotalEnergies — cas pédagogique",
+            "classification": "Données synthétiques uniquement",
+            "perimetre": "Data Lake sismique, plateforme IA de R&D et cas Smart Grid fictifs",
+            "hypothese_oiv": "Qualification fournie par le TP, sans inventaire des systèmes réels",
+            "echelle_risque": "Vraisemblance et impact de 1 à 5. Score indicatif V × I. Une revue métier est nécessaire.",
+            "budget": "92 000 € estimatifs pour quatre lots. Montants pédagogiques à faire chiffrer.",
+            "strategie": "Protéger le patrimoine de données, maintenir la continuité et permettre les usages IA autorisés."
+          }
+        },
+        "sortie": {
+          "libelle": "Mise en place de contrôles d'authentification pour les interfaces de calcul de Ray",
+          "statut": "À valider",
+          "gravite": "Moyenne",
+          "objectif_metier": "Protéger les données sensibles du Data Lake sismique et assurer la sécurité des interfaces de calcul de Ray",
+          "responsable": "Responsable Sécurité des Systèmes d'Information",
+          "delai_jours": 30,
+          "preuve_attendue": "Validation par le juridique de l'absence d'exposition réelle et confirmation de l'application du régime NIS2",
+          "axes": {
+            "stockage": {
+              "conclusion": "À confirmer",
+              "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+              "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+            },
+            "acces_iam": {
+              "conclusion": "À confirmer",
+              "justification": "La vulnérabilité permet d'accéder à des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+              "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+            },
+            "chiffrement": {
+              "conclusion": "À confirmer",
+              "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+              "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+            },
+            "exfiltration": {
+              "conclusion": "À confirmer",
+              "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+              "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+            }
+          },
+          "applicabilite": "À valider par le juridique",
+          "limites": [
+            "La vulnérabilité est contestée par l'éditeur de Ray",
+            "L'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+            "Les données sismiques restent hors du périmètre de ce TP",
+            "Les mesures proposées sont des propositions pédagogiques et non des mesures réelles"
+          ]
+        },
+        "tokens_entree": 1387,
+        "tokens_sortie": 631
+      },
+      {
+        "execution_id": "f8337f50-96ca-48c6-8e93-627021d4c29d",
+        "emetteur": "Contrôle",
+        "destinataire": "Relecteur humain",
+        "role": "Relecture de la proposition",
+        "debut": "2026-12-17T17:03:24.737Z",
+        "fin": "2026-12-17T17:04:26.483Z",
+        "duree_ms": 61746,
+        "modele": "qwen3:4b",
+        "entree": {
+          "veille": {
+            "source_id": "TXT-001",
+            "synthese": "CVE-2023-48022: vulnérabilité critique dans Ray permettant d’exposer des interfaces de calcul sans authentification.",
+            "faits": [
+              "CVE-2023-48022 est une vulnérabilité critique dans Ray.",
+              "La vulnérabilité permet de soumettre du code via l’API jobs sans authentification.",
+              "L’éditeur de Ray conteste la gravité de la vulnérabilité, la considérant comme une exposition de réseau de confiance.",
+              "Le scénario pédagogique implique un cluster de R&D utilisant Ray et accédant à un Data Lake sismique.",
+              "Aucune exposition réelle de TotalEnergies sur ce périmètre n’est confirmée."
+            ],
+            "verification_applicabilite": "Vérifier la version de Ray, les interfaces et le modèle de déploiement. Confirmer l’absence d’exposition réelle de TotalEnergies sur le Data Lake sismique.",
+            "donnees_concernees": [
+              "API jobs de Ray",
+              "Data Lake sismique",
+              "Plateforme IA de R&D",
+              "Smart Grid (cas fictif)"
+            ]
+          },
+          "source": {
+            "id": "TXT-001",
+            "libelle": "Ray et CVE-2023-48022 — exposition des interfaces de calcul",
+            "nature": "CVE",
+            "gravite": "Critique",
+            "url": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2",
+            "date": "2023-11-16",
+            "contenu": "La CVE-2023-48022 concerne la possibilité de soumettre du code via l’API jobs de Ray sans authentification. La qualification de vulnérabilité est contestée par l’éditeur, qui réserve Ray à un réseau de confiance. Vérifier la version, les interfaces et le modèle de déploiement. Dans le scénario pédagogique, un cluster de R&D utilise Ray et accède à un Data Lake sismique. Aucune exposition réelle de TotalEnergies n’est affirmée."
+          },
+          "proposition": {
+            "libelle": "Mise en place de contrôles d'authentification pour les interfaces de calcul de Ray",
+            "statut": "À valider",
+            "gravite": "Moyenne",
+            "objectif_metier": "Protéger les données sensibles du Data Lake sismique et assurer la sécurité des interfaces de calcul de Ray",
+            "responsable": "Responsable Sécurité des Systèmes d'Information",
+            "delai_jours": 30,
+            "preuve_attendue": "Validation par le juridique de l'absence d'exposition réelle et confirmation de l'application du régime NIS2",
+            "axes": {
+              "stockage": {
+                "conclusion": "À confirmer",
+                "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+              },
+              "acces_iam": {
+                "conclusion": "À confirmer",
+                "justification": "La vulnérabilité permet d'accéder à des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+              },
+              "chiffrement": {
+                "conclusion": "À confirmer",
+                "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+              },
+              "exfiltration": {
+                "conclusion": "À confirmer",
+                "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+              }
+            },
+            "applicabilite": "À valider par le juridique",
+            "limites": [
+              "La vulnérabilité est contestée par l'éditeur de Ray",
+              "L'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+              "Les données sismiques restent hors du périmètre de ce TP",
+              "Les mesures proposées sont des propositions pédagogiques et non des mesures réelles"
+            ]
+          }
+        },
+        "sortie": {
+          "avis": "Réserves à examiner",
+          "justification": "La vulnérabilité est contestée par l'éditeur et l'absence d'exposition réelle n'est pas confirmée. Les mesures proposées sont des propositions pédagogiques et non des mesures réelles. Ne pas valider une mesure basée sur le caractère fictif du TP ou la contestation de la CVE.",
+          "points_a_verifier": [
+            "Validation par le juridique de l'absence d'exposition réelle",
+            "Application du régime NIS2",
+            "Confirmation de l'absence d'exposition réelle de TotalEnergies"
+          ]
+        },
+        "tokens_entree": 1209,
+        "tokens_sortie": 144
+      }
+    ],
+    "controle_agent": {
+      "avis": "Réserves à examiner",
+      "justification": "La vulnérabilité est contestée par l'éditeur et l'absence d'exposition réelle n'est pas confirmée. Les mesures proposées sont des propositions pédagogiques et non des mesures réelles. Ne pas valider une mesure basée sur le caractère fictif du TP ou la contestation de la CVE.",
+      "points_a_verifier": [
+        "Validation par le juridique de l'absence d'exposition réelle",
+        "Application du régime NIS2",
+        "Confirmation de l'absence d'exposition réelle de TotalEnergies"
+      ]
+    },
+    "execution_id": "f8337f50-96ca-48c6-8e93-627021d4c29d",
+    "modele": "qwen3:4b",
+    "id": "EXG-96f0cf8c",
+    "textes": [
+      "TXT-001"
+    ],
+    "libelle_initial": "Mise en place de contrôles d'authentification pour les interfaces de calcul de Ray",
+    "generation_key": "42d4899c-0641-41c3-b60c-fd79a9e20d6c",
+    "revision": 1,
+    "commentaire_relecteur": "Essai technique. La proposition du modèle reste trop générique et renvoie systématiquement au juridique. La correction précise la qualification technique, les accès et la validation opérationnelle.",
+    "relecteur": "Test technique du groupe",
+    "origine": "SDK Vercel — modèle réel",
+    "skill_sha256": "f2d41acbd8088a0208312d75d112388e68d8c856eb9c08a994962c362f5cb5fc",
+    "cree_le": "2026-12-17T17:04:26.489Z",
+    "sync_statut": "Local",
+    "revue_le": "2026-12-17T17:08:39.462Z"
+  },
+  "historique": [
+    {
+      "action": "génération",
+      "exigence_id": "EXG-96f0cf8c",
+      "date": "2026-12-17T17:04:26.489Z",
+      "skill_sha256": "f2d41acbd8088a0208312d75d112388e68d8c856eb9c08a994962c362f5cb5fc",
+      "origine": "SDK Vercel — modèle réel",
+      "execution_id": "f8337f50-96ca-48c6-8e93-627021d4c29d",
+      "echanges_agents": [
+        {
+          "execution_id": "f8337f50-96ca-48c6-8e93-627021d4c29d",
+          "emetteur": "Veille",
+          "destinataire": "Data Security",
+          "role": "Qualification de la source",
+          "debut": "2026-12-17T17:00:38.217Z",
+          "fin": "2026-12-17T17:01:12.896Z",
+          "duree_ms": 34679,
+          "modele": "qwen3:4b",
+          "entree": {
+            "source": {
+              "id": "TXT-001",
+              "libelle": "Ray et CVE-2023-48022 — exposition des interfaces de calcul",
+              "nature": "CVE",
+              "gravite": "Critique",
+              "url": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2",
+              "date": "2023-11-16",
+              "contenu": "La CVE-2023-48022 concerne la possibilité de soumettre du code via l’API jobs de Ray sans authentification. La qualification de vulnérabilité est contestée par l’éditeur, qui réserve Ray à un réseau de confiance. Vérifier la version, les interfaces et le modèle de déploiement. Dans le scénario pédagogique, un cluster de R&D utilise Ray et accède à un Data Lake sismique. Aucune exposition réelle de TotalEnergies n’est affirmée."
+            },
+            "contexte": {
+              "entreprise": "TotalEnergies — cas pédagogique",
+              "classification": "Données synthétiques uniquement",
+              "perimetre": "Data Lake sismique, plateforme IA de R&D et cas Smart Grid fictifs",
+              "hypothese_oiv": "Qualification fournie par le TP, sans inventaire des systèmes réels",
+              "echelle_risque": "Vraisemblance et impact de 1 à 5. Score indicatif V × I. Une revue métier est nécessaire.",
+              "budget": "92 000 € estimatifs pour quatre lots. Montants pédagogiques à faire chiffrer.",
+              "strategie": "Protéger le patrimoine de données, maintenir la continuité et permettre les usages IA autorisés."
+            }
+          },
+          "sortie": {
+            "source_id": "TXT-001",
+            "synthese": "CVE-2023-48022: vulnérabilité critique dans Ray permettant d’exposer des interfaces de calcul sans authentification.",
+            "faits": [
+              "CVE-2023-48022 est une vulnérabilité critique dans Ray.",
+              "La vulnérabilité permet de soumettre du code via l’API jobs sans authentification.",
+              "L’éditeur de Ray conteste la gravité de la vulnérabilité, la considérant comme une exposition de réseau de confiance.",
+              "Le scénario pédagogique implique un cluster de R&D utilisant Ray et accédant à un Data Lake sismique.",
+              "Aucune exposition réelle de TotalEnergies sur ce périmètre n’est confirmée."
+            ],
+            "verification_applicabilite": "Vérifier la version de Ray, les interfaces et le modèle de déploiement. Confirmer l’absence d’exposition réelle de TotalEnergies sur le Data Lake sismique.",
+            "donnees_concernees": [
+              "API jobs de Ray",
+              "Data Lake sismique",
+              "Plateforme IA de R&D",
+              "Smart Grid (cas fictif)"
+            ]
+          },
+          "tokens_entree": 560,
+          "tokens_sortie": 299
+        },
+        {
+          "execution_id": "f8337f50-96ca-48c6-8e93-627021d4c29d",
+          "emetteur": "Data Security",
+          "destinataire": "Contrôle",
+          "role": "Proposition d’exigence",
+          "debut": "2026-12-17T17:01:12.897Z",
+          "fin": "2026-12-17T17:03:24.737Z",
+          "duree_ms": 131840,
+          "modele": "qwen3:4b",
+          "entree": {
+            "veille": {
+              "source_id": "TXT-001",
+              "synthese": "CVE-2023-48022: vulnérabilité critique dans Ray permettant d’exposer des interfaces de calcul sans authentification.",
+              "faits": [
+                "CVE-2023-48022 est une vulnérabilité critique dans Ray.",
+                "La vulnérabilité permet de soumettre du code via l’API jobs sans authentification.",
+                "L’éditeur de Ray conteste la gravité de la vulnérabilité, la considérant comme une exposition de réseau de confiance.",
+                "Le scénario pédagogique implique un cluster de R&D utilisant Ray et accédant à un Data Lake sismique.",
+                "Aucune exposition réelle de TotalEnergies sur ce périmètre n’est confirmée."
+              ],
+              "verification_applicabilite": "Vérifier la version de Ray, les interfaces et le modèle de déploiement. Confirmer l’absence d’exposition réelle de TotalEnergies sur le Data Lake sismique.",
+              "donnees_concernees": [
+                "API jobs de Ray",
+                "Data Lake sismique",
+                "Plateforme IA de R&D",
+                "Smart Grid (cas fictif)"
+              ]
+            },
+            "source_reference": {
+              "id": "TXT-001",
+              "url": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2"
+            },
+            "contexte": {
+              "entreprise": "TotalEnergies — cas pédagogique",
+              "classification": "Données synthétiques uniquement",
+              "perimetre": "Data Lake sismique, plateforme IA de R&D et cas Smart Grid fictifs",
+              "hypothese_oiv": "Qualification fournie par le TP, sans inventaire des systèmes réels",
+              "echelle_risque": "Vraisemblance et impact de 1 à 5. Score indicatif V × I. Une revue métier est nécessaire.",
+              "budget": "92 000 € estimatifs pour quatre lots. Montants pédagogiques à faire chiffrer.",
+              "strategie": "Protéger le patrimoine de données, maintenir la continuité et permettre les usages IA autorisés."
+            }
+          },
+          "sortie": {
+            "libelle": "Mise en place de contrôles d'authentification pour les interfaces de calcul de Ray",
+            "statut": "À valider",
+            "gravite": "Moyenne",
+            "objectif_metier": "Protéger les données sensibles du Data Lake sismique et assurer la sécurité des interfaces de calcul de Ray",
+            "responsable": "Responsable Sécurité des Systèmes d'Information",
+            "delai_jours": 30,
+            "preuve_attendue": "Validation par le juridique de l'absence d'exposition réelle et confirmation de l'application du régime NIS2",
+            "axes": {
+              "stockage": {
+                "conclusion": "À confirmer",
+                "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+              },
+              "acces_iam": {
+                "conclusion": "À confirmer",
+                "justification": "La vulnérabilité permet d'accéder à des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+              },
+              "chiffrement": {
+                "conclusion": "À confirmer",
+                "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+              },
+              "exfiltration": {
+                "conclusion": "À confirmer",
+                "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+              }
+            },
+            "applicabilite": "À valider par le juridique",
+            "limites": [
+              "La vulnérabilité est contestée par l'éditeur de Ray",
+              "L'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+              "Les données sismiques restent hors du périmètre de ce TP",
+              "Les mesures proposées sont des propositions pédagogiques et non des mesures réelles"
+            ]
+          },
+          "tokens_entree": 1387,
+          "tokens_sortie": 631
+        },
+        {
+          "execution_id": "f8337f50-96ca-48c6-8e93-627021d4c29d",
+          "emetteur": "Contrôle",
+          "destinataire": "Relecteur humain",
+          "role": "Relecture de la proposition",
+          "debut": "2026-12-17T17:03:24.737Z",
+          "fin": "2026-12-17T17:04:26.483Z",
+          "duree_ms": 61746,
+          "modele": "qwen3:4b",
+          "entree": {
+            "veille": {
+              "source_id": "TXT-001",
+              "synthese": "CVE-2023-48022: vulnérabilité critique dans Ray permettant d’exposer des interfaces de calcul sans authentification.",
+              "faits": [
+                "CVE-2023-48022 est une vulnérabilité critique dans Ray.",
+                "La vulnérabilité permet de soumettre du code via l’API jobs sans authentification.",
+                "L’éditeur de Ray conteste la gravité de la vulnérabilité, la considérant comme une exposition de réseau de confiance.",
+                "Le scénario pédagogique implique un cluster de R&D utilisant Ray et accédant à un Data Lake sismique.",
+                "Aucune exposition réelle de TotalEnergies sur ce périmètre n’est confirmée."
+              ],
+              "verification_applicabilite": "Vérifier la version de Ray, les interfaces et le modèle de déploiement. Confirmer l’absence d’exposition réelle de TotalEnergies sur le Data Lake sismique.",
+              "donnees_concernees": [
+                "API jobs de Ray",
+                "Data Lake sismique",
+                "Plateforme IA de R&D",
+                "Smart Grid (cas fictif)"
+              ]
+            },
+            "source": {
+              "id": "TXT-001",
+              "libelle": "Ray et CVE-2023-48022 — exposition des interfaces de calcul",
+              "nature": "CVE",
+              "gravite": "Critique",
+              "url": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2",
+              "date": "2023-11-16",
+              "contenu": "La CVE-2023-48022 concerne la possibilité de soumettre du code via l’API jobs de Ray sans authentification. La qualification de vulnérabilité est contestée par l’éditeur, qui réserve Ray à un réseau de confiance. Vérifier la version, les interfaces et le modèle de déploiement. Dans le scénario pédagogique, un cluster de R&D utilise Ray et accède à un Data Lake sismique. Aucune exposition réelle de TotalEnergies n’est affirmée."
+            },
+            "proposition": {
+              "libelle": "Mise en place de contrôles d'authentification pour les interfaces de calcul de Ray",
+              "statut": "À valider",
+              "gravite": "Moyenne",
+              "objectif_metier": "Protéger les données sensibles du Data Lake sismique et assurer la sécurité des interfaces de calcul de Ray",
+              "responsable": "Responsable Sécurité des Systèmes d'Information",
+              "delai_jours": 30,
+              "preuve_attendue": "Validation par le juridique de l'absence d'exposition réelle et confirmation de l'application du régime NIS2",
+              "axes": {
+                "stockage": {
+                  "conclusion": "À confirmer",
+                  "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                  "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+                },
+                "acces_iam": {
+                  "conclusion": "À confirmer",
+                  "justification": "La vulnérabilité permet d'accéder à des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                  "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+                },
+                "chiffrement": {
+                  "conclusion": "À confirmer",
+                  "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                  "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+                },
+                "exfiltration": {
+                  "conclusion": "À confirmer",
+                  "justification": "La vulnérabilité permet d'exposer des interfaces de calcul sans authentification, mais l'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                  "mesure": "Vérification de l'application du régime NIS2 et validation par le juridique"
+                }
+              },
+              "applicabilite": "À valider par le juridique",
+              "limites": [
+                "La vulnérabilité est contestée par l'éditeur de Ray",
+                "L'absence d'exposition réelle de TotalEnergies n'est pas confirmée",
+                "Les données sismiques restent hors du périmètre de ce TP",
+                "Les mesures proposées sont des propositions pédagogiques et non des mesures réelles"
+              ]
+            }
+          },
+          "sortie": {
+            "avis": "Réserves à examiner",
+            "justification": "La vulnérabilité est contestée par l'éditeur et l'absence d'exposition réelle n'est pas confirmée. Les mesures proposées sont des propositions pédagogiques et non des mesures réelles. Ne pas valider une mesure basée sur le caractère fictif du TP ou la contestation de la CVE.",
+            "points_a_verifier": [
+              "Validation par le juridique de l'absence d'exposition réelle",
+              "Application du régime NIS2",
+              "Confirmation de l'absence d'exposition réelle de TotalEnergies"
+            ]
+          },
+          "tokens_entree": 1209,
+          "tokens_sortie": 144
+        }
+      ]
+    },
+    {
+      "action": "décision humaine",
+      "exigence_id": "EXG-96f0cf8c",
+      "date": "2026-12-17T17:08:39.462Z",
+      "relecteur": "Test technique du groupe",
+      "avant": {
+        "libelle": "Mise en place de contrôles d'authentification pour les interfaces de calcul de Ray",
+        "statut": "À valider",
+        "revision": 0
+      },
+      "apres": {
+        "libelle": "Vérifier sous 48 heures l’exposition des interfaces Ray, restreindre les flux au réseau de calcul autorisé et revoir les droits du compte de service sur le Data Lake. Faire valider toute modification par le responsable de production.",
+        "statut": "Corrigée",
+        "revision": 1
+      },
+      "commentaire": "Essai technique. La proposition du modèle reste trop générique et renvoie systématiquement au juridique. La correction précise la qualification technique, les accès et la validation opérationnelle."
+    }
+  ]
+}
