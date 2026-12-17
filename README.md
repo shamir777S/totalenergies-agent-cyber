@@ -1,30 +1,16 @@
 # Agent de stratégie et d’alignement cyber
 
-TP M2 Gouvernance de la cybersécurité EPITA. Groupe Yannick, Youssef et AMIN.
+Nous sommes Yannick, Youssef et AMIN, étudiants en M2 Gouvernance de la cybersécurité à EPITA. Nous réalisons ce projet dans le cadre du TP sur TotalEnergies. Nous cherchons à passer d’une alerte de veille à une exigence de protection des données, puis à une décision humaine traçable.
 
-Le projet transforme une source de veille en proposition d’exigence Data Security, puis la soumet à une revue humaine. Le cas TotalEnergies utilise des actifs, budgets et risques fictifs. Les sources publiques sont référencées dans `veille_ds.json`.
+## Notre fonctionnement
 
-## État du projet
+Nous répartissons le traitement entre trois agents. L’agent de veille qualifie la source et transmet sa synthèse à l’agent Data Security. Celui-ci propose une exigence selon les quatre axes du skill. L’agent de contrôle relit ensuite la proposition et signale les réserves au relecteur humain. Le journal conserve les entrées, les réponses, le modèle et les horaires de chaque échange.
 
-La base de code comprend le skill, le service Vercel AI SDK, les quatre vues Streamlit et un script de création des six bases Notion. Par défaut, le SDK utilise un modèle simulé et les décisions sont conservées localement. Les premiers tests automatisés couvrent la correction, le rejet et une reprise après panne Notion simulée.
+Notre service utilise le Vercel AI SDK. Streamlit présente les sources, les relations entre les six bases, la revue humaine et les échéances. L’API Notion sert à publier les exigences et enregistrer les décisions. Les actifs et les budgets du cas sont fictifs.
 
-À terminer en groupe avant le rendu du dimanche 20 décembre 2026 à 23 h 30, selon la consigne orale du professeur.
+## Notre environnement local
 
-- Configurer un modèle réel et vérifier ses sorties.
-- Créer les bases dans une page Notion dédiée et tester les API réelles.
-- Vérifier les quatre vues Streamlit dans le navigateur.
-- Capturer un parcours complet avec correction ou rejet et concordance Notion/JSON.
-- Rédiger le rapport de 3 à 5 pages et relire le rendu.
-
-## Répartition
-
-Voir [ORGANISATION.md](ORGANISATION.md). Yannick coordonne la gouvernance et le rapport. Youssef prend l’agent. AMIN prend Notion et Streamlit.
-
-## Installation locale
-
-Prérequis Node.js 22 et Python 3.11 ou plus récent. Les versions Python figées ont été installées sur Python 3.14 pour les premiers essais.
-
-Depuis le dossier du dépôt, installer les dépendances.
+Nous utilisons Node.js 22 et Python 3.14 pour les essais. Les dépendances sont figées dans les fichiers du projet.
 
 ```bash
 npm ci
@@ -34,103 +20,65 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Sous Windows, activer l’environnement avec `.venv\Scripts\Activate.ps1` dans PowerShell et copier le fichier avec `Copy-Item .env.example .env`.
-
-Dans `.env`, remplacer `SERVICE_TOKEN` par une valeur aléatoire d’au moins 16 caractères. Le service et Streamlit lisent le même fichier. Le mode `AGENT_MODE=demo` fonctionne sans clé de modèle ni connexion Notion.
-
-Lancer le service depuis un premier terminal.
+Nous configurons `SERVICE_TOKEN` dans `.env` avec une valeur aléatoire d’au moins 16 caractères. Le service et le cockpit lisent ce même fichier. Nous démarrons les deux composants dans des terminaux distincts depuis la racine du dépôt.
 
 ```bash
 npm start
 ```
-
-Dans un second terminal, activer le même environnement Python et lancer le cockpit.
 
 ```bash
 source .venv/bin/activate
 streamlit run app.py --server.address 127.0.0.1
 ```
 
-Ouvrir l’adresse locale indiquée par Streamlit. Le service Node écoute uniquement sur `127.0.0.1:8787`. Cet outil est un prototype local. Une exposition à d’autres utilisateurs nécessite une authentification nominative et une revue de déploiement.
+Le service écoute sur `127.0.0.1:8787`. Nous gardons ce prototype sur la machine de démonstration. Un déploiement partagé demanderait notamment une authentification nominative pour les relecteurs.
 
-## Connexion réelle à Notion
+## Connexion à l’IA
 
-1. Créer une intégration interne Notion limitée à une page dédiée au TP, avec lecture, insertion et mise à jour.
-2. Donner à cette intégration l’accès à cette page.
-3. Configurer `NOTION_TOKEN` et `NOTION_PARENT_PAGE_ID` dans `.env`.
-4. Arrêter le service Node s’il est lancé, puis exécuter la commande ci-dessous.
+Le mode `demo` sert aux tests déterministes. Le mode `live` appelle réellement un modèle via une API compatible. Les trois rôles peuvent utiliser la même instance de modèle, avec des instructions et des entrées différentes.
+
+Notre essai local utilise Qwen3 4B, exposé par llama.cpp sur une interface compatible. Ollama constitue une autre possibilité pour reproduire ce type de configuration. Les poids restent hors de GitHub.
+
+```text
+AGENT_MODE=live
+LLM_BASE_URL=http://127.0.0.1:11434/v1
+LLM_MODEL=qwen3:4b
+LLM_API_KEY=local
+```
+
+Le serveur prend en charge les sorties structurées et les appels d’outils. Nous utilisons HTTPS pour un fournisseur distant et des données synthétiques pour les essais. L’outil de publication reçoit uniquement la proposition préparée. Les identifiants de source et le statut initial sont fixés par le service.
+
+## Notre connexion Notion
+
+Nous utilisons une intégration interne et une page dédiée au TP. Les paramètres `NOTION_TOKEN` et `NOTION_PARENT_PAGE_ID` restent dans `.env`. Le service est arrêté pendant l’initialisation.
 
 ```bash
 npm run notion:setup
 ```
 
-Le script crée les six bases, ajoute leurs propriétés Relation, puis insère les lignes dans l’ordre des dépendances. Les identifiants sont conservés dans `notion_ids.json` et les identifiants de pages sont ajoutés au JSON local. Relancer ensuite le service et Streamlit.
+Le script crée les six bases, leurs relations et les premières entrées. L’API utilise la version `2025-09-03` et les `data_source_id`. Après une interruption pendant la création d’une base, nous vérifions les bases présentes avant de relancer.
 
-L’API est figée sur la version `2025-09-03`, avec des `data_source_id`. Si une création de base expire avant de recevoir sa réponse, vérifier les bases déjà créées dans Notion avant de relancer, afin d’éviter une base orpheline en double.
+La décision locale est conservée avant la synchronisation Notion. Un échec garde l’état « À synchroniser ». Le bouton de concordance relit la page depuis l’API et compare le libellé, le statut, le commentaire et la révision. Nos captures doivent montrer le même identifiant dans les deux systèmes.
 
-Les six bases correspondent à `textes`, `exigences`, `controles`, `risques`, `jurisprudence` et `lots_action`. L’application est propriétaire des décisions de revue. Éviter de modifier simultanément les mêmes exigences directement dans Notion.
-
-## Modèle réel
-
-Youssef configure un fournisseur autorisé exposant une API de chat compatible. L’exemple `.env` pointe vers Ollama local. Installer et lancer Ollama séparément, puis télécharger un modèle compatible avec les sorties structurées et les appels d’outils. Les capacités et la mémoire nécessaires dépendent du modèle.
-
-```text
-AGENT_MODE=live
-LLM_BASE_URL=http://127.0.0.1:11434/v1
-LLM_MODEL=qwen2.5:7b
-LLM_API_KEY=local
-```
-
-Un fournisseur distant doit utiliser HTTPS. Utiliser uniquement les données synthétiques du TP. L’agent charge le skill depuis le disque, appelle `generateObject`, valide la proposition, puis utilise `generateText` et un outil `publierExigence`. Le service fixe l’identifiant source et le statut initial. L’outil publie seulement la proposition courante.
-
-## Parcours de démonstration
-
-1. Dans Fil de veille, sélectionner TXT-001 et générer une exigence.
-2. Dans Validation humaine, retrouver l’identifiant généré. Vérifier le statut À valider, les quatre axes, l’origine et les limites.
-3. Renseigner un relecteur, modifier le libellé et choisir Corriger. Pour Rejeter, un commentaire est obligatoire.
-4. Vérifier le nouveau statut dans l’entrée JSON affichée.
-5. En mode Notion connecté, utiliser Vérifier la concordance avec Notion. Ce bouton relit la page depuis l’API et compare libellé, statut, commentaire et révision.
-6. Capturer l’exigence dans la vraie interface Notion et les données locales. Conserver le même identifiant dans les preuves.
-
-Si Notion échoue, la décision locale est conservée avec À synchroniser. Le bouton de reprise réessaie l’écriture. Une clé UID stable limite les doublons lors des reprises. Le journal conserve le libellé initial et les décisions. Une révision dépassée bloque les décisions concurrentes.
-
-Le projet utilise l’API Notion directement. Aucun serveur MCP tiers n’est nécessaire à ce parcours. Les textes consultés restent des données non fiables et ne peuvent pas choisir des identifiants de pages ou déclencher une remédiation.
-
-## Vérification
+## Nos essais
 
 ```bash
 npm run check
 npm test
+npm run test:live
 ```
 
-Les tests utilisent des répertoires temporaires et une API Notion simulée. Ils ne constituent pas une preuve d’exécution réelle dans Notion.
+Les tests automatisés utilisent un modèle et une API Notion simulés. L’essai réel exige `AGENT_MODE=live` et conserve ses échanges dans `preuves/echanges-reels.json`. Les essais précisent si Notion était connecté. Nous évaluons aussi la qualité des réponses, car un échange techniquement réussi peut produire une recommandation à corriger.
 
-Un seul service peut posséder `veille_ds.json`. Après un arrêt brutal, vérifier que le processus est arrêté avant de supprimer manuellement un éventuel dossier `veille_ds.json.lock` résiduel. Garder `seed.json` comme référence pour les données initiales. Une remise à zéro du JSON après création des bases Notion exige une vérification des identifiants et de la synchronisation.
+Un seul service possède le JSON. Nous vérifions qu’il est arrêté avant de retirer un éventuel verrou résiduel. `seed.json` conserve le jeu initial. Les clés, `.env`, les dépendances installées et les poids du modèle restent hors du dépôt.
 
-## Structure
+## Notre travail de groupe
 
-```text
-.agents/skills/total-data-security-audit/SKILL.md
-src/agent.ts        analyse structurée et outil de publication
-src/notion.ts       échanges API Notion et propriétés
-src/bootstrap.ts    création des six bases et relations
-src/server.ts       API locale protégée par jeton
-src/service.ts      décisions humaines
-src/store.ts        écritures JSON et verrou
-src/schema.ts       validation des données
-app.py              quatre vues Streamlit
-veille_ds.json      données et décisions courantes
-seed.json           jeu initial
-captures/           captures réelles à ajouter
-```
+Notre répartition est dans [ORGANISATION.md](ORGANISATION.md) et notre analyse dans [gouvernance-strategie.md](gouvernance-strategie.md). Nous préparons le rapport à partir des résultats observés et des limites rencontrées. Une seule machine porte la démonstration commune.
 
-Ne jamais committer `.env`, des clés, des journaux réels ou des données internes d’entreprise. Les identifiants techniques dans `notion_ids.json` restent locaux. Pour travailler ensemble sur un espace Notion commun, AMIN organise la configuration hors du dépôt. Chaque membre privilégie sa copie locale du JSON et l’équipe désigne une seule machine pour la démonstration finale.
-
-## Références
+## Références techniques
 
 - Vercel AI SDK — https://ai-sdk.dev/docs/ai-sdk-core/generating-structured-data
 - Notion API — https://developers.notion.com/guides/get-started/upgrade-guide-2025-09-03
 - Agent Skills — https://agentskills.io/specification
-- Exemple communiqué par le professeur — https://github.com/scortalabs/epitalab
-
-Le rapport et les captures de validation réelle seront ajoutés par le groupe.
+- Exemple communiqué en cours — https://github.com/scortalabs/epitalab
