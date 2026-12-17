@@ -1,6 +1,6 @@
 # Agent de stratégie et d’alignement cyber
 
-TP M2 Gouvernance de la cybersécurité EPITA. Groupe Yannick, Youssef et AMIN.
+TP M2 Gouvernance de la cybersécurité EPITA. Groupe Yannick SANON, Youssef BOUAZZA et AMIN BOULLEMZAOUD.
 
 Le projet transforme une source de veille en proposition d’exigence Data Security, puis la soumet à une revue humaine. Le cas TotalEnergies utilise des actifs, budgets et risques fictifs. Les sources publiques sont référencées dans `veille_ds.json`.
 
