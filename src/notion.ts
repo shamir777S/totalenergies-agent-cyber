@@ -39,7 +39,7 @@ export async function getIds(): Promise<NotionIds> {
   catch { throw new Error('Initialiser les six bases avec npm run notion:setup.'); }
 }
 
-const rich = (content: string) => [{ type: 'text', text: { content: content.slice(0, 1900) } }];
+const rich = (content: string) => (content.match(/.{1,1900}/gsu) || ['']).map(part => ({ type: 'text', text: { content: part } }));
 export function properties(table: Table, row: Row, allRows: Dataset): Record<string, any> {
   const props: Record<string, any> = {
     Libellé: { title: rich(row.libelle) },
