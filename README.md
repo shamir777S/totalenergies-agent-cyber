@@ -1,16 +1,16 @@
 # Agent de stratégie et d’alignement cyber
 
-Nous sommes Yannick, Youssef et AMIN, étudiants en M2 Gouvernance de la cybersécurité à EPITA. Nous réalisons ce projet dans le cadre du TP sur TotalEnergies. Nous cherchons à passer d’une alerte de veille à une exigence de protection des données, puis à une décision humaine traçable.
+Nous sommes Yannick SANON, Youssef Bouazza et Amine Boulemzzaoud, étudiants en M2 Gouvernance de la cybersécurité à EPITA. Nous développons ce projet dans le cadre du TP sur TotalEnergies. Notre objectif est de passer d’une alerte de veille à une exigence de protection des données, puis à une décision humaine traçable.
 
-## Notre fonctionnement
+## Notre choix d’architecture
 
-Nous répartissons le traitement entre trois agents. L’agent de veille qualifie la source et transmet sa synthèse à l’agent Data Security. Celui-ci propose une exigence selon les quatre axes du skill. L’agent de contrôle relit ensuite la proposition et signale les réserves au relecteur humain. Le journal conserve les entrées, les réponses, le modèle et les horaires de chaque échange.
+Nous avons réparti le traitement entre trois agents. L’agent de veille qualifie la source et transmet sa synthèse à l’agent Data Security. Ce deuxième agent propose une exigence selon les quatre axes du skill. Le troisième agent relit cette proposition et signale les réserves au relecteur humain. Chaque échange conserve l’entrée, la sortie, le modèle et les horaires de l’appel.
 
-Notre service utilise le Vercel AI SDK. Streamlit présente les sources, les relations entre les six bases, la revue humaine et les échéances. L’API Notion sert à publier les exigences et enregistrer les décisions. Les actifs et les budgets du cas sont fictifs.
+Le service TypeScript utilise le Vercel AI SDK. Streamlit présente les sources, les relations entre les six bases, la revue humaine et les échéances. Nous utilisons l’API Notion pour publier les exigences et enregistrer les décisions. Nos sources publiques et nos scénarios sont dans `veille_ds.json`. Les actifs, les budgets et les scores internes sont fictifs.
 
-## Notre environnement local
+## Notre environnement
 
-Nous utilisons Node.js 22 et Python 3.14 pour les essais. Les dépendances sont figées dans les fichiers du projet.
+Nous utilisons Node.js 22 et Python 3.14 pour les essais locaux. Les dépendances sont figées dans `package-lock.json` et `requirements.txt`.
 
 ```bash
 npm ci
@@ -20,7 +20,9 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Nous configurons `SERVICE_TOKEN` dans `.env` avec une valeur aléatoire d’au moins 16 caractères. Le service et le cockpit lisent ce même fichier. Nous démarrons les deux composants dans des terminaux distincts depuis la racine du dépôt.
+Sous Windows, l’activation correspond à `.venv\Scripts\Activate.ps1`. La configuration reste dans `.env`. Le jeton `SERVICE_TOKEN` contient au moins 16 caractères et il est partagé uniquement entre le service local et le cockpit.
+
+Le service et le cockpit tournent dans deux terminaux distincts depuis la racine du dépôt.
 
 ```bash
 npm start
@@ -33,11 +35,11 @@ streamlit run app.py --server.address 127.0.0.1
 
 Le service écoute sur `127.0.0.1:8787`. Nous gardons ce prototype sur la machine de démonstration. Un déploiement partagé demanderait notamment une authentification nominative pour les relecteurs.
 
-## Connexion à l’IA
+## Connexion au modèle
 
-Le mode `demo` sert aux tests déterministes. Le mode `live` appelle réellement un modèle via une API compatible. Les trois rôles peuvent utiliser la même instance de modèle, avec des instructions et des entrées différentes.
+Le mode `AGENT_MODE=demo` sert aux tests déterministes. Le mode `live` appelle réellement un modèle via une API compatible. Les trois rôles peuvent utiliser la même instance de modèle, avec des instructions et des entrées différentes.
 
-Notre essai local utilise Qwen3 4B, exposé par llama.cpp sur une interface compatible. Ollama constitue une autre possibilité pour reproduire ce type de configuration. Les poids restent hors de GitHub.
+Notre configuration locale utilise un modèle Qwen3 de 4 milliards de paramètres. Un serveur compatible, comme llama.cpp ou Ollama, expose le modèle séparément du projet. Les poids du modèle restent hors de GitHub.
 
 ```text
 AGENT_MODE=live
@@ -46,35 +48,50 @@ LLM_MODEL=qwen3:4b
 LLM_API_KEY=local
 ```
 
-Le serveur prend en charge les sorties structurées et les appels d’outils. Nous utilisons HTTPS pour un fournisseur distant et des données synthétiques pour les essais. L’outil de publication reçoit uniquement la proposition préparée. Les identifiants de source et le statut initial sont fixés par le service.
+Le serveur doit prendre en charge les sorties structurées et les appels d’outils. Nous utilisons HTTPS pour un fournisseur distant et des données synthétiques pour les essais. L’outil de publication reçoit une proposition déjà validée par le schéma. Les identifiants de source et le statut initial sont fixés par le service.
 
-## Notre connexion Notion
+## Connexion à Notion
 
-Nous utilisons une intégration interne et une page dédiée au TP. Les paramètres `NOTION_TOKEN` et `NOTION_PARENT_PAGE_ID` restent dans `.env`. Le service est arrêté pendant l’initialisation.
+Pour une nouvelle installation, nous partons de seed.json copié sous le nom veille_ds.json avant de lancer le serveur. Le dossier preuves de l’archive conserve l’état du test connecté. Nous préparons une page Notion dédiée au TP et une intégration interne avec lecture, insertion et mise à jour. La page est partagée avec cette intégration. Ses paramètres `NOTION_TOKEN` et `NOTION_PARENT_PAGE_ID` restent dans `.env`.
+
+Le service est arrêté pendant l’initialisation des bases.
 
 ```bash
 npm run notion:setup
 ```
 
-Le script crée les six bases, leurs relations et les premières entrées. L’API utilise la version `2025-09-03` et les `data_source_id`. Après une interruption pendant la création d’une base, nous vérifions les bases présentes avant de relancer.
+Le script crée les six bases, leurs relations et les premières entrées. `notion_ids.json` conserve les identifiants locaux. L’API utilise la version `2025-09-03` et les `data_source_id`. Après une interruption pendant la création d’une base, nous vérifions les bases déjà présentes avant de reprendre l’initialisation.
 
-La décision locale est conservée avant la synchronisation Notion. Un échec garde l’état « À synchroniser ». Le bouton de concordance relit la page depuis l’API et compare le libellé, le statut, le commentaire et la révision. Nos captures doivent montrer le même identifiant dans les deux systèmes.
+Notre application porte les décisions de revue. Nous évitons de modifier simultanément une exigence dans Notion et dans le cockpit. La configuration Notion est partagée par un canal distinct du dépôt. Une seule machine porte la démonstration commune.
 
-## Nos essais
+## Notre parcours de test
+
+Dans le fil de veille, nous sélectionnons TXT-001 puis lançons une analyse. La vue de validation affiche l’exigence, ses quatre axes et les échanges entre les trois agents. L’exigence reste au statut « À valider » après la relecture automatique.
+
+Le relecteur peut valider, corriger ou rejeter la proposition. Un rejet nécessite un commentaire. La décision et la révision sont enregistrées localement avant la synchronisation Notion. Un échec conserve l’état « À synchroniser ». La reprise recherche la même clé UID pour limiter les doublons.
+
+Le bouton de concordance relit la page depuis l’API Notion et compare le libellé, le statut, le commentaire et la révision. Nos captures doivent montrer le même identifiant dans les deux systèmes.
+
+## Nos vérifications
 
 ```bash
 npm run check
 npm test
+```
+
+Les tests automatisés utilisent un modèle et une API Notion simulés. L’essai ci-dessous exige le mode réel et écrit les échanges dans `preuves/echanges-reels.json`.
+
+```bash
 npm run test:live
 ```
 
-Les tests automatisés utilisent un modèle et une API Notion simulés. L’essai réel exige `AGENT_MODE=live` et conserve ses échanges dans `preuves/echanges-reels.json`. Les essais précisent si Notion était connecté. Nous évaluons aussi la qualité des réponses, car un échange techniquement réussi peut produire une recommandation à corriger.
+Un seul service possède le JSON. Après un arrêt brutal, nous vérifions que le processus est arrêté avant de retirer un éventuel dossier de verrou résiduel. `seed.json` conserve notre jeu initial. Les preuves d’essai précisent le modèle et la portée de l’exécution, notamment si Notion était connecté.
 
-Un seul service possède le JSON. Nous vérifions qu’il est arrêté avant de retirer un éventuel verrou résiduel. `seed.json` conserve le jeu initial. Les clés, `.env`, les dépendances installées et les poids du modèle restent hors du dépôt.
+## Travail de groupe
 
-## Notre travail de groupe
+Notre répartition est dans [ORGANISATION.md](ORGANISATION.md). La partie gouvernance est dans [gouvernance-strategie.md](gouvernance-strategie.md). Le rapport et le guide de démonstration présentent nos résultats et les limites rencontrées.
 
-Notre répartition est dans [ORGANISATION.md](ORGANISATION.md) et notre analyse dans [gouvernance-strategie.md](gouvernance-strategie.md). Nous préparons le rapport à partir des résultats observés et des limites rencontrées. Une seule machine porte la démonstration commune.
+Les fichiers `.env`, les clés, les dépendances installées et les poids du modèle restent hors du dépôt. Le projet utilise directement l’API Notion. Il ne dépend d’aucun serveur MCP tiers.
 
 ## Références techniques
 
