@@ -1,24 +1,38 @@
 # Démonstration du TP TotalEnergies
 
-Yannick SANON · Youssef Bouazza · Amine Boulemzzaoud — EPITA Paris
+Yannick SANON · Youssef Bouazza · Amine Boulemzzaoud — EPITA Paris, M2 Gouvernance de la cybersécurité
 
-## Lire le résultat sans configuration
+## La correction en deux minutes
 
-Le rapport présente notre analyse en quatre pages. Le PDF Demonstration regroupe les captures réelles. Les fichiers de preuve donnent le détail des réponses et permettent de contrôler les valeurs sans accès à notre espace privé.
+Nous sommes partis du retour d’expérience de Colonial Pipeline. La question pour notre équipe R&D était simple. Si le Data Lake devient indisponible, comment savoir quand les calculs pourront reprendre ?
 
-1. Les captures 01 à 06 montrent les six bases. Dans la matrice 08, le chemin TXT-001, EXG-001, CTL-001, RSQ-001 et LOT-001 permet de suivre le risque sur les données sismiques. Le précédent CNIL est relié au risque. Les colonnes hors écran se retrouvent dans le JSON.
-2. La capture 07 présente la veille. Dans preuves/avant.json, les trois objets echanges_agents de l’exigence Ray conservent les entrées et sorties. Le deuxième reprend la synthèse du premier. Le troisième reçoit la proposition du deuxième.
-3. Les captures 09 et 11 montrent la correction automatisée du cas Ray. Dans lecture-0.json et lecture-1.json, la propriété notion.page_id reste identique. Le statut et le commentaire changent. La capture 10 présente les lots et leurs échéances.
-4. Le cas Colonial Pipeline sert à la revue du contenu. La capture 12 conserve la demande avant décision. La sortie brute de Qwen figure dans demonstration.json. La mention d’un événement fictif dans l’avis du troisième agent est erronée. Seule la transposition au cas TotalEnergies est fictive.
+Dans [Demonstration.pdf](Demonstration.pdf), les numéros de page correspondent aux captures du dossier `captures`.
 
-## Rejouer une revue dans Streamlit
+| Page | Ce qu’on peut vérifier |
+|---|---|
+| 12 | L’exigence EXG-07a5a098, issue de TXT-004, arrive au statut « À valider ». |
+| 16 | L’agent de veille transmet sa synthèse à Data Security. Le troisième agent relit la proposition et rend son avis. Les entrées et sorties sont dans [demonstration.json](preuves/demonstration.json). |
+| 13 | Yannick a corrigé le libellé dans Streamlit. Il a précisé le délai de 30 jours pour réaliser l’exercice, les deux équipes et la preuve attendue. La révision passe de 0 à 1. |
+| 14 | Le cockpit compare le JSON à une nouvelle lecture de l’API Notion. On retrouve le libellé, le commentaire, le statut « Corrigée » et la révision 1 des deux côtés. |
+| 15 | Dans Notion, la fiche porte le même identifiant. [decision.json](preuves/decision.json) réunit les deux versions, la réponse distante et l’historique de la décision. |
 
-Après installation selon README.md, choisir TXT-004 dans le fil de veille puis Générer une exigence. Conserver l’identifiant affiché. En mode demo, les réponses sont simulées. Le mode live avec le modèle local et une intégration Notion dédiée reproduit le parcours connecté. Les formulations du modèle peuvent varier.
+La durée de reprise sera mesurée le jour du test. Les 30 jours représentent le délai pour l’organiser et l’effectuer. Dans les données brutes, les 180 jours, le responsable et la preuve proposés par le modèle restent visibles. Le champ « Détails » de Notion conserve aussi la suggestion initiale. Nous avons retenu le libellé corrigé pour la suite.
 
-Dans Validation humaine, sélectionner la nouvelle fiche au statut À valider, ouvrir les échanges et vérifier la source. Renseigner le nom du relecteur. Pour corriger, préciser dans le libellé l’équipe, l’action, le délai et la preuve attendue. Justifier le choix dans le commentaire. Pour rejeter, le commentaire est obligatoire. Une décision enregistrée clôt cette révision.
+Le troisième agent a qualifié à tort l’événement de fictif. Le [Department of Energy](https://www.energy.gov/ceser/colonial-pipeline-cyber-incident) documente l’incident. Nous avons imaginé ses conséquences possibles sur la R&D dans le cadre du TP.
 
-Après Corriger ou Rejeter, cliquer sur Vérifier la concordance avec Notion. Comparer les deux colonnes et l’identifiant de page. Si la synchronisation échoue, vérifier les droits et réessayer la synchronisation de la même fiche. Ne pas relancer une génération pour réparer une écriture.
+## Retrouver la cartographie et les essais
 
-Pour documenter une nouvelle exécution sur Mac, utiliser Maj + Cmd + 4 avant la décision puis sur les deux colonnes après relecture. Inclure le statut et la révision. Conserver également une capture de la fiche Notion avec son UID. Exclure les secrets, les onglets et la barre privée.
+Les pages 01 à 06 présentent les bases Notion. Les quatre vues Streamlit correspondent aux pages 07 à 10. Dans la matrice, on peut suivre TXT-001, EXG-001, CTL-001, RSQ-001 et LOT-001. Le précédent CNIL complète l’analyse du risque. Les chiffres évoluent entre les captures, prises au fil des deux essais.
 
-La capture 16 montre les trois transmissions du second essai. Les trois rôles se succèdent dans le même service. Le détail des instructions se trouve dans src/orchestration.ts et .agents/skills/total-data-security-audit/SKILL.md. Ce dernier est rédigé pour le TP. Nous n’avons importé aucun skill externe. Le contrôle de son empreinte dans les traces permet de reconnaître la version employée, sans constituer un audit indépendant.
+Les pages 09 et 11 concernent un test automatisé sur Ray. Les fichiers [lecture-0.json](preuves/lecture-0.json) et [lecture-1.json](preuves/lecture-1.json) permettent de retrouver la même page Notion avant et après correction. La revue manuelle porte sur Colonial Pipeline.
+
+Pour vérifier la cohérence des fichiers fournis, décompresser l’archive et lancer `python3 verifier_preuves.py` depuis sa racine. Cette vérification fonctionne hors ligne. Elle ne modifie aucun fichier et ne sollicite ni le modèle ni Notion.
+
+## Rejouer une revue
+
+1. Suivre le [README](README.md) dans une copie de travail. Le mode `demo` utilise une simulation locale. Pour reproduire une publication, utiliser le mode `live`, un modèle compatible et une intégration sur une nouvelle page Notion dédiée à l’essai.
+2. Dans **Fil de veille**, sélectionner TXT-004 et cliquer sur **Générer une exigence**. Conserver le nouvel identifiant. La formulation du modèle peut varier.
+3. Dans **Validation humaine**, ouvrir cette nouvelle fiche, examiner les échanges et consulter la source. Saisir le nom du relecteur. Pour corriger, modifier le libellé et expliquer le choix. Pour rejeter, le commentaire est obligatoire.
+4. Après la décision, cliquer sur **Vérifier la concordance avec Notion**. En cas d’échec, vérifier les droits et reprendre la synchronisation de la même fiche. Une nouvelle génération créerait une autre exigence.
+
+Pour documenter le parcours sur Mac, Maj + Cmd + 4 permet de cadrer uniquement le contenu utile. Conserver la proposition avant décision, la fiche après revue, la comparaison et la fiche Notion avec son identifiant. Écarter les clés, les onglets et la barre de favoris.

@@ -123,7 +123,10 @@ elif view == 'Textes et matrices':
     tabs = st.tabs(['Textes', 'Exigences', 'Contrôles', 'Risques', 'Jurisprudence', 'Lots d’action'])
     for tab, key in zip(tabs, ['textes', 'exigences', 'controles', 'risques', 'jurisprudence', 'lots_action']):
         with tab:
-            show_table(data[key])
+            if key == 'exigences':
+                show_table(data[key], ['id', 'libelle', 'statut', 'relecteur', 'commentaire_relecteur', 'revision', 'textes', 'objectif_metier'])
+            else:
+                show_table(data[key])
             if key in state['notion_bases']:
                 st.link_button('Ouvrir cette base dans Notion', state['notion_bases'][key]['url'])
     st.write('**Contexte métier**')
@@ -156,9 +159,16 @@ elif view == 'Validation humaine':
         st.write(row.get('applicabilite', ''))
         for limitation in row.get('limites', []):
             st.write('• ' + limitation)
-    relecteur = st.text_input('Nom du relecteur', key=f'reviewer-{current_id}')
-    libelle = st.text_area('Libellé proposé ou corrigé', value=row['libelle'], height=110, key=f'label-{current_id}')
-    comment = st.text_area('Commentaire de revue — obligatoire pour un rejet', value=row.get('commentaire_relecteur', ''), key=f'comment-{current_id}')
+    reviewed = row['statut'] != 'À valider'
+    version = f"{current_id}-{row['revision']}"
+    if row['statut'] == 'Corrigée':
+        st.caption("Le libellé corrigé fait foi. Les suggestions de l’agent restent dans la trace initiale.")
+        with st.expander('Proposition initiale de l’agent'):
+            st.write(row.get('libelle_initial', ''))
+            st.write({k: row[k] for k in ('responsable', 'delai_jours', 'preuve_attendue') if k in row})
+    relecteur = st.text_input('Nom du relecteur', value=row.get('relecteur', ''), disabled=reviewed, key=f'reviewer-{version}')
+    libelle = st.text_area('Libellé proposé ou corrigé', value=row['libelle'], height=110, disabled=reviewed, key=f'label-{version}')
+    comment = st.text_area('Commentaire de revue — obligatoire pour un rejet', value=row.get('commentaire_relecteur', ''), disabled=reviewed, key=f'comment-{version}')
     columns = st.columns(3)
     decisions = [('Valider', 'Validée'), ('Corriger', 'Corrigée'), ('Rejeter', 'Rejetée')]
     for column, (button, decision) in zip(columns, decisions):
@@ -176,7 +186,7 @@ elif view == 'Validation humaine':
                     st.error(str(error))
     if row.get('sync_erreur'):
         st.warning(row['sync_erreur'])
-    if st.button('Réessayer la synchronisation'):
+    if row.get('sync_statut') == 'À synchroniser' and st.button('Réessayer la synchronisation'):
         try:
             api(f'/api/exigences/{current_id}/sync', 'POST', {})
             refresh()
@@ -196,7 +206,7 @@ elif view == 'Validation humaine':
         st.json(row.get('controle_agent', {}))
         st.download_button('Télécharger les échanges des agents', json.dumps(row['echanges_agents'], ensure_ascii=False, indent=2), file_name=f"echanges-{row['id']}.json", mime='application/json')
     st.write('**Entrée locale dans veille_ds.json**')
-    st.json({key: row.get(key) for key in ['id', 'libelle', 'statut', 'commentaire_relecteur', 'relecteur', 'revision', 'sync_statut', 'notion_page_id', 'skill_sha256']})
+    st.json({key: row.get(key) for key in ['id', 'libelle', 'statut', 'commentaire_relecteur', 'relecteur', 'revision', 'sync_statut', 'skill_sha256']})
     if row.get('notion_url'):
         st.link_button('Ouvrir l’exigence dans Notion', row['notion_url'])
     if st.button('Vérifier la concordance avec Notion', disabled=not state['notion']):
@@ -208,7 +218,7 @@ elif view == 'Validation humaine':
                 st.json({key: proof['local'].get(key) for key in ['id', 'libelle', 'statut', 'commentaire_relecteur', 'revision']})
             with right:
                 st.write('**Réponse relue depuis l’API Notion**')
-                st.json(proof['notion'])
+                st.json({key: proof['notion'][key] for key in ['libelle', 'statut', 'commentaire', 'revision']})
             if proof['concordance']:
                 st.success('Concordance confirmée par une nouvelle lecture de Notion.')
             else:

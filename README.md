@@ -2,6 +2,12 @@
 
 Nous sommes Yannick SANON, Youssef Bouazza et Amine Boulemzzaoud, étudiants en M2 Gouvernance de la cybersécurité à EPITA. Nous développons ce projet dans le cadre du TP sur TotalEnergies. Notre objectif est de passer d’une alerte de veille à une exigence de protection des données, puis à une décision humaine traçable.
 
+## Accéder directement aux résultats
+
+Le [rapport de quatre pages](Rapport-TotalEnergies.pdf) explique nos choix. La [démonstration](Demonstration.pdf) réunit 16 captures. Pour suivre la correction manuelle, commencer à la page 12 puis comparer les deux colonnes de la page 14. Le [guide](GUIDE.md) et les [résultats des essais](preuves/resultats-essais.md) donnent le détail des deux parcours.
+
+Depuis l’archive décompressée, `python3 verifier_preuves.py` contrôle les traces sans connexion ni dépendance externe. Le fichier `veille_ds.json` à la racine reprend l’état final sans les références de synchronisation de notre espace. Le dossier `preuves` contient l’état observé lors de la démonstration. Garder cette copie intacte pour la comparaison.
+
 ## Notre choix d’architecture
 
 Nous avons réparti le traitement entre trois agents. L’agent de veille qualifie la source et transmet sa synthèse à l’agent Data Security. Ce deuxième agent propose une exigence selon les quatre axes du skill. Le troisième agent relit cette proposition et signale les réserves au relecteur humain. Chaque échange conserve l’entrée, la sortie, le modèle et les horaires de l’appel.
@@ -20,7 +26,7 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Sous Windows, l’activation correspond à `.venv\Scripts\Activate.ps1`. La configuration reste dans `.env`. Le jeton `SERVICE_TOKEN` contient au moins 16 caractères et il est partagé uniquement entre le service local et le cockpit.
+Sous Windows, l’activation correspond à `.venv\Scripts\Activate.ps1`. La configuration reste dans `.env`. Nous remplaçons la valeur d’exemple de `SERVICE_TOKEN` dans `.env` par une valeur aléatoire générée avec `python3 -c "import secrets; print(secrets.token_hex(32))"`. Seuls le service local et le cockpit utilisent ce jeton.
 
 Le service et le cockpit tournent dans deux terminaux distincts depuis la racine du dépôt.
 
@@ -52,7 +58,7 @@ Le serveur doit prendre en charge les sorties structurées et les appels d’out
 
 ## Connexion à Notion
 
-Pour une nouvelle installation, nous partons de seed.json copié sous le nom veille_ds.json avant de lancer le serveur. Le dossier preuves de l’archive conserve l’état du test connecté. Nous préparons une page Notion dédiée au TP et une intégration interne avec lecture, insertion et mise à jour. La page est partagée avec cette intégration. Ses paramètres `NOTION_TOKEN` et `NOTION_PARENT_PAGE_ID` restent dans `.env`.
+Pour démarrer un essai connecté dans un dossier neuf, nous dupliquons `seed.json` sous le nom `essai.json` et ajoutons `DATA_FILE=essai.json` au fichier `.env` avant toute initialisation. Le fichier fourni à la racine reste ainsi intact. Le dossier preuves de l’archive conserve l’état du test connecté. Nous préparons une page Notion dédiée au TP et une intégration interne avec lecture, insertion et mise à jour. La page est partagée avec cette intégration. Ses paramètres `NOTION_TOKEN` et `NOTION_PARENT_PAGE_ID` restent dans `.env`.
 
 Le service est arrêté pendant l’initialisation des bases.
 
@@ -70,7 +76,7 @@ Dans le fil de veille, nous sélectionnons TXT-001 puis lançons une analyse. La
 
 Le relecteur peut valider, corriger ou rejeter la proposition. Un rejet nécessite un commentaire. La décision et la révision sont enregistrées localement avant la synchronisation Notion. Un échec conserve l’état « À synchroniser ». La reprise recherche la même clé UID pour limiter les doublons.
 
-Le bouton de concordance relit la page depuis l’API Notion et compare le libellé, le statut, le commentaire et la révision. Nos captures doivent montrer le même identifiant dans les deux systèmes.
+Le bouton de concordance relit la page depuis l’API Notion et compare le libellé, le statut, le commentaire et la révision. La fiche EXG-07a5a098 illustre cette comparaison aux pages 12 à 15 de la démonstration.
 
 ## Nos vérifications
 
@@ -79,7 +85,7 @@ npm run check
 npm test
 ```
 
-Les tests automatisés utilisent un modèle et une API Notion simulés. L’essai ci-dessous exige le mode réel et écrit les échanges dans `preuves/echanges-reels.json`.
+Les tests automatisés utilisent un modèle et une API Notion simulés. Pour l’essai ci-dessous, arrêter le service, activer le mode réel et utiliser un jeu d’essai dédié. La commande génère une nouvelle exigence et écrit les échanges dans `preuves/echanges-reels.json`.
 
 ```bash
 npm run test:live
