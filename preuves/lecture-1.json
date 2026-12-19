@@ -1,0 +1,330 @@
+{
+  "date": "2026-12-19T12:29:01.593Z",
+  "bases": {
+    "textes": {
+      "lignes": 6,
+      "liens": 0
+    },
+    "exigences": {
+      "lignes": 5,
+      "liens": 6
+    },
+    "controles": {
+      "lignes": 5,
+      "liens": 5
+    },
+    "risques": {
+      "lignes": 4,
+      "liens": 15
+    },
+    "jurisprudence": {
+      "lignes": 2,
+      "liens": 5
+    },
+    "lots_action": {
+      "lignes": 4,
+      "liens": 10
+    }
+  },
+  "local": {
+    "libelle": "Sous 48 h, le responsable R&D vérifie que seules les machines autorisées du réseau de calcul peuvent soumettre des tâches Ray. Il contrôle les droits du compte de service sur les données sismiques et joint les résultats des tests au ticket de revue.",
+    "statut": "Corrigée",
+    "gravite": "Moyenne",
+    "objectif_metier": "Sécuriser les données sensibles sur les systèmes de R&D et de production pédagogiques",
+    "responsable": "Chef de projet data security",
+    "delai_jours": 90,
+    "preuve_attendue": "Validation de l'exposition de Ray et des interfaces de calcul sur le Data Lake sismique",
+    "axes": {
+      "stockage": {
+        "conclusion": "À confirmer",
+        "justification": "La CVE-2023-48022 expose des interfaces de calcul de Ray sans authentification, mais l’éditeur considère Ray comme un réseau de confiance.",
+        "mesure": "Vérifier la version de Ray et le modèle de déploiement pour confirmer l’exposition réelle"
+      },
+      "acces_iam": {
+        "conclusion": "À confirmer",
+        "justification": "Un cluster de R&D utilise Ray et accède à un Data Lake sismique, mais l’éditeur considère Ray comme un réseau de confiance.",
+        "mesure": "Revérifier les politiques d’accès IAM pour garantir la sécurité des données sensibles"
+      },
+      "chiffrement": {
+        "conclusion": "À confirmer",
+        "justification": "Les données du Data Lake sismique et de la plateforme IA de R&D sont sensibles et nécessitent une protection supplémentaire.",
+        "mesure": "Appliquer un chiffrement au niveau des données en transit et au repos pour les systèmes de R&D"
+      },
+      "exfiltration": {
+        "conclusion": "À confirmer",
+        "justification": "L’éditeur de Ray conteste la vulnérabilité, mais une exposition inconnue peut conduire à un risque de fuite de données.",
+        "mesure": "Implementer des mesures de contrôle d’exfiltration pour les données sensibles sur les systèmes de R&D"
+      }
+    },
+    "applicabilite": "À valider par le juridique et le service informatique",
+    "limites": [
+      "Les données sismiques et les identifiants restent hors de ce TP",
+      "La CVE-2023-48022 est une vulnérabilité non confirmée sur le périmètre réel",
+      "La revue humaine est obligatoire pour valider les mesures de sécurité"
+    ],
+    "echanges_agents": [
+      {
+        "execution_id": "86d883dd-90e9-4ee9-bf96-edbe505cb45b",
+        "emetteur": "Veille",
+        "destinataire": "Data Security",
+        "role": "Qualification de la source",
+        "debut": "2026-12-19T01:53:14.158Z",
+        "fin": "2026-12-19T01:53:43.601Z",
+        "duree_ms": 29443,
+        "modele": "qwen3:4b",
+        "entree": {
+          "source": {
+            "id": "TXT-001",
+            "libelle": "Ray et CVE-2023-48022 — exposition des interfaces de calcul",
+            "nature": "CVE",
+            "gravite": "Critique",
+            "url": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2",
+            "date": "2023-11-16",
+            "contenu": "La CVE-2023-48022 concerne la possibilité de soumettre du code via l’API jobs de Ray sans authentification. La qualification de vulnérabilité est contestée par l’éditeur, qui réserve Ray à un réseau de confiance. Vérifier la version, les interfaces et le modèle de déploiement. Dans le scénario pédagogique, un cluster de R&D utilise Ray et accède à un Data Lake sismique. Aucune exposition réelle de TotalEnergies n’est affirmée.",
+            "notion_page_id": "43b7ab09-017b-81a4-9556-e50fa0ff074b",
+            "notion_url": "https://app.notion.com/p/Ray-et-CVE-2023-48022-exposition-des-interfaces-de-calcul-43b7ab09017b81a49556e50fa0ff074b",
+            "sync_statut": "Synchronisée"
+          },
+          "contexte": {
+            "entreprise": "TotalEnergies — cas pédagogique",
+            "classification": "Données synthétiques uniquement",
+            "perimetre": "Data Lake sismique, plateforme IA de R&D et cas Smart Grid fictifs",
+            "hypothese_oiv": "Qualification fournie par le TP, sans inventaire des systèmes réels",
+            "echelle_risque": "Vraisemblance et impact de 1 à 5. Score indicatif V × I. Une revue métier est nécessaire.",
+            "budget": "92 000 € estimatifs pour quatre lots. Montants pédagogiques à faire chiffrer.",
+            "strategie": "Protéger le patrimoine de données, maintenir la continuité et permettre les usages IA autorisés."
+          }
+        },
+        "sortie": {
+          "source_id": "TXT-001",
+          "synthese": "La CVE-2023-48022 permet d’exposer des interfaces de calcul de Ray sans authentification, mais l’éditeur considère Ray comme un réseau de confiance.",
+          "faits": [
+            "La CVE-2023-48022 permet d’exposer des interfaces de calcul de Ray sans authentification.",
+            "L’éditeur de Ray réserve Ray à un réseau de confiance, contestant la vulnérabilité.",
+            "Un cluster de R&D utilise Ray et accède à un Data Lake sismique dans un scénario pédagogique.",
+            "Aucune exposition réelle de TotalEnergies n’est confirmée sur le périmètre réel."
+          ],
+          "verification_applicabilite": "Vérifier la version de Ray, les interfaces et le modèle de déploiement pour confirmer l’exposition réelle.",
+          "donnees_concernees": [
+            "Ray",
+            "CVE-2023-48022",
+            "Data Lake sismique",
+            "Plateforme IA de R&D",
+            "Smart Grid"
+          ]
+        },
+        "tokens_entree": 671,
+        "tokens_sortie": 274
+      },
+      {
+        "execution_id": "86d883dd-90e9-4ee9-bf96-edbe505cb45b",
+        "emetteur": "Data Security",
+        "destinataire": "Contrôle",
+        "role": "Proposition d’exigence",
+        "debut": "2026-12-19T01:53:43.602Z",
+        "fin": "2026-12-19T01:55:19.922Z",
+        "duree_ms": 96320,
+        "modele": "qwen3:4b",
+        "entree": {
+          "veille": {
+            "source_id": "TXT-001",
+            "synthese": "La CVE-2023-48022 permet d’exposer des interfaces de calcul de Ray sans authentification, mais l’éditeur considère Ray comme un réseau de confiance.",
+            "faits": [
+              "La CVE-2023-48022 permet d’exposer des interfaces de calcul de Ray sans authentification.",
+              "L’éditeur de Ray réserve Ray à un réseau de confiance, contestant la vulnérabilité.",
+              "Un cluster de R&D utilise Ray et accède à un Data Lake sismique dans un scénario pédagogique.",
+              "Aucune exposition réelle de TotalEnergies n’est confirmée sur le périmètre réel."
+            ],
+            "verification_applicabilite": "Vérifier la version de Ray, les interfaces et le modèle de déploiement pour confirmer l’exposition réelle.",
+            "donnees_concernees": [
+              "Ray",
+              "CVE-2023-48022",
+              "Data Lake sismique",
+              "Plateforme IA de R&D",
+              "Smart Grid"
+            ]
+          },
+          "source_reference": {
+            "id": "TXT-001",
+            "url": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2"
+          },
+          "contexte": {
+            "entreprise": "TotalEnergies — cas pédagogique",
+            "classification": "Données synthétiques uniquement",
+            "perimetre": "Data Lake sismique, plateforme IA de R&D et cas Smart Grid fictifs",
+            "hypothese_oiv": "Qualification fournie par le TP, sans inventaire des systèmes réels",
+            "echelle_risque": "Vraisemblance et impact de 1 à 5. Score indicatif V × I. Une revue métier est nécessaire.",
+            "budget": "92 000 € estimatifs pour quatre lots. Montants pédagogiques à faire chiffrer.",
+            "strategie": "Protéger le patrimoine de données, maintenir la continuité et permettre les usages IA autorisés."
+          }
+        },
+        "sortie": {
+          "libelle": "Protection des données sur la plateforme IA de R&D et le Data Lake sismique",
+          "statut": "À valider",
+          "gravite": "Moyenne",
+          "objectif_metier": "Sécuriser les données sensibles sur les systèmes de R&D et de production pédagogiques",
+          "responsable": "Chef de projet data security",
+          "delai_jours": 90,
+          "preuve_attendue": "Validation de l'exposition de Ray et des interfaces de calcul sur le Data Lake sismique",
+          "axes": {
+            "stockage": {
+              "conclusion": "À confirmer",
+              "justification": "La CVE-2023-48022 expose des interfaces de calcul de Ray sans authentification, mais l’éditeur considère Ray comme un réseau de confiance.",
+              "mesure": "Vérifier la version de Ray et le modèle de déploiement pour confirmer l’exposition réelle"
+            },
+            "acces_iam": {
+              "conclusion": "À confirmer",
+              "justification": "Un cluster de R&D utilise Ray et accède à un Data Lake sismique, mais l’éditeur considère Ray comme un réseau de confiance.",
+              "mesure": "Revérifier les politiques d’accès IAM pour garantir la sécurité des données sensibles"
+            },
+            "chiffrement": {
+              "conclusion": "À confirmer",
+              "justification": "Les données du Data Lake sismique et de la plateforme IA de R&D sont sensibles et nécessitent une protection supplémentaire.",
+              "mesure": "Appliquer un chiffrement au niveau des données en transit et au repos pour les systèmes de R&D"
+            },
+            "exfiltration": {
+              "conclusion": "À confirmer",
+              "justification": "L’éditeur de Ray conteste la vulnérabilité, mais une exposition inconnue peut conduire à un risque de fuite de données.",
+              "mesure": "Implementer des mesures de contrôle d’exfiltration pour les données sensibles sur les systèmes de R&D"
+            }
+          },
+          "applicabilite": "À valider par le juridique et le service informatique",
+          "limites": [
+            "Les données sismiques et les identifiants restent hors de ce TP",
+            "La CVE-2023-48022 est une vulnérabilité non confirmée sur le périmètre réel",
+            "La revue humaine est obligatoire pour valider les mesures de sécurité"
+          ]
+        },
+        "tokens_entree": 1360,
+        "tokens_sortie": 601
+      },
+      {
+        "execution_id": "86d883dd-90e9-4ee9-bf96-edbe505cb45b",
+        "emetteur": "Contrôle",
+        "destinataire": "Relecteur humain",
+        "role": "Relecture de la proposition",
+        "debut": "2026-12-19T01:55:19.922Z",
+        "fin": "2026-12-19T01:56:26.147Z",
+        "duree_ms": 66225,
+        "modele": "qwen3:4b",
+        "entree": {
+          "veille": {
+            "source_id": "TXT-001",
+            "synthese": "La CVE-2023-48022 permet d’exposer des interfaces de calcul de Ray sans authentification, mais l’éditeur considère Ray comme un réseau de confiance.",
+            "faits": [
+              "La CVE-2023-48022 permet d’exposer des interfaces de calcul de Ray sans authentification.",
+              "L’éditeur de Ray réserve Ray à un réseau de confiance, contestant la vulnérabilité.",
+              "Un cluster de R&D utilise Ray et accède à un Data Lake sismique dans un scénario pédagogique.",
+              "Aucune exposition réelle de TotalEnergies n’est confirmée sur le périmètre réel."
+            ],
+            "verification_applicabilite": "Vérifier la version de Ray, les interfaces et le modèle de déploiement pour confirmer l’exposition réelle.",
+            "donnees_concernees": [
+              "Ray",
+              "CVE-2023-48022",
+              "Data Lake sismique",
+              "Plateforme IA de R&D",
+              "Smart Grid"
+            ]
+          },
+          "source": {
+            "id": "TXT-001",
+            "libelle": "Ray et CVE-2023-48022 — exposition des interfaces de calcul",
+            "nature": "CVE",
+            "gravite": "Critique",
+            "url": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2",
+            "date": "2023-11-16",
+            "contenu": "La CVE-2023-48022 concerne la possibilité de soumettre du code via l’API jobs de Ray sans authentification. La qualification de vulnérabilité est contestée par l’éditeur, qui réserve Ray à un réseau de confiance. Vérifier la version, les interfaces et le modèle de déploiement. Dans le scénario pédagogique, un cluster de R&D utilise Ray et accède à un Data Lake sismique. Aucune exposition réelle de TotalEnergies n’est affirmée.",
+            "notion_page_id": "43b7ab09-017b-81a4-9556-e50fa0ff074b",
+            "notion_url": "https://app.notion.com/p/Ray-et-CVE-2023-48022-exposition-des-interfaces-de-calcul-43b7ab09017b81a49556e50fa0ff074b",
+            "sync_statut": "Synchronisée"
+          },
+          "proposition": {
+            "libelle": "Protection des données sur la plateforme IA de R&D et le Data Lake sismique",
+            "statut": "À valider",
+            "gravite": "Moyenne",
+            "objectif_metier": "Sécuriser les données sensibles sur les systèmes de R&D et de production pédagogiques",
+            "responsable": "Chef de projet data security",
+            "delai_jours": 90,
+            "preuve_attendue": "Validation de l'exposition de Ray et des interfaces de calcul sur le Data Lake sismique",
+            "axes": {
+              "stockage": {
+                "conclusion": "À confirmer",
+                "justification": "La CVE-2023-48022 expose des interfaces de calcul de Ray sans authentification, mais l’éditeur considère Ray comme un réseau de confiance.",
+                "mesure": "Vérifier la version de Ray et le modèle de déploiement pour confirmer l’exposition réelle"
+              },
+              "acces_iam": {
+                "conclusion": "À confirmer",
+                "justification": "Un cluster de R&D utilise Ray et accède à un Data Lake sismique, mais l’éditeur considère Ray comme un réseau de confiance.",
+                "mesure": "Revérifier les politiques d’accès IAM pour garantir la sécurité des données sensibles"
+              },
+              "chiffrement": {
+                "conclusion": "À confirmer",
+                "justification": "Les données du Data Lake sismique et de la plateforme IA de R&D sont sensibles et nécessitent une protection supplémentaire.",
+                "mesure": "Appliquer un chiffrement au niveau des données en transit et au repos pour les systèmes de R&D"
+              },
+              "exfiltration": {
+                "conclusion": "À confirmer",
+                "justification": "L’éditeur de Ray conteste la vulnérabilité, mais une exposition inconnue peut conduire à un risque de fuite de données.",
+                "mesure": "Implementer des mesures de contrôle d’exfiltration pour les données sensibles sur les systèmes de R&D"
+              }
+            },
+            "applicabilite": "À valider par le juridique et le service informatique",
+            "limites": [
+              "Les données sismiques et les identifiants restent hors de ce TP",
+              "La CVE-2023-48022 est une vulnérabilité non confirmée sur le périmètre réel",
+              "La revue humaine est obligatoire pour valider les mesures de sécurité"
+            ]
+          }
+        },
+        "sortie": {
+          "avis": "Réserves à examiner",
+          "justification": "La CVE-2023-48022 est contestée par l’éditeur, et l’exposition réelle de TotalEnergies n’est pas confirmée.",
+          "points_a_verifier": [
+            "La CVE-2023-48022 est-elle réellement exposée sur le périmètre TotalEnergies ?",
+            "L’éditeur de Ray considère-t-il vraiment Ray comme un réseau de confiance ?",
+            "Le Data Lake sismique et la plateforme IA de R&D sont-ils effectivement exposés à risques ?"
+          ]
+        },
+        "tokens_entree": 1261,
+        "tokens_sortie": 164
+      }
+    ],
+    "controle_agent": {
+      "avis": "Réserves à examiner",
+      "justification": "La CVE-2023-48022 est contestée par l’éditeur, et l’exposition réelle de TotalEnergies n’est pas confirmée.",
+      "points_a_verifier": [
+        "La CVE-2023-48022 est-elle réellement exposée sur le périmètre TotalEnergies ?",
+        "L’éditeur de Ray considère-t-il vraiment Ray comme un réseau de confiance ?",
+        "Le Data Lake sismique et la plateforme IA de R&D sont-ils effectivement exposés à risques ?"
+      ]
+    },
+    "execution_id": "86d883dd-90e9-4ee9-bf96-edbe505cb45b",
+    "modele": "qwen3:4b",
+    "id": "EXG-96899657",
+    "textes": [
+      "TXT-001"
+    ],
+    "libelle_initial": "Protection des données sur la plateforme IA de R&D et le Data Lake sismique",
+    "generation_key": "e0e06516-2a9f-46c8-bf6d-254a475fc825",
+    "revision": 1,
+    "commentaire_relecteur": "Scénario de test. La revue précise le périmètre, le délai et la preuve attendue. Aucune intervention sur un système réel.",
+    "relecteur": "Test automatisé du parcours de revue",
+    "origine": "SDK Vercel — modèle réel",
+    "skill_sha256": "f2d41acbd8088a0208312d75d112388e68d8c856eb9c08a994962c362f5cb5fc",
+    "cree_le": "2026-12-19T01:56:26.157Z",
+    "sync_statut": "Synchronisée",
+    "notion_page_id": "43b7ab09-017b-814e-a5be-e03b7b1a6eec",
+    "notion_url": "https://app.notion.com/p/Sous-48-h-le-responsable-R-D-v-rifie-que-seules-les-machines-autoris-es-du-r-seau-de-calcul-peuvent-43b7ab09017b814ea5bee03b7b1a6eec",
+    "sync_erreur": "",
+    "sync_date": "2026-12-19T01:57:02.817Z",
+    "revue_le": "2026-12-19T01:57:02.434Z"
+  },
+  "notion": {
+    "page_id": "43b7ab09-017b-814e-a5be-e03b7b1a6eec",
+    "url": "https://app.notion.com/p/Sous-48-h-le-responsable-R-D-v-rifie-que-seules-les-machines-autoris-es-du-r-seau-de-calcul-peuvent-43b7ab09017b814ea5bee03b7b1a6eec",
+    "libelle": "Sous 48 h, le responsable R&D vérifie que seules les machines autorisées du réseau de calcul peuvent soumettre des tâches Ray. Il contrôle les droits du compte de service sur les données sismiques et joint les résultats des tests au ticket de revue.",
+    "statut": "Corrigée",
+    "commentaire": "Scénario de test. La revue précise le périmètre, le délai et la preuve attendue. Aucune intervention sur un système réel.",
+    "revision": 1
+  }
+}

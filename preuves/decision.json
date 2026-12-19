@@ -1,0 +1,345 @@
+{
+  "date": "2026-12-19T12:49:47.897Z",
+  "bases": {
+    "textes": {
+      "lignes": 6,
+      "liens": 0
+    },
+    "exigences": {
+      "lignes": 5,
+      "liens": 6
+    },
+    "controles": {
+      "lignes": 5,
+      "liens": 5
+    },
+    "risques": {
+      "lignes": 4,
+      "liens": 15
+    },
+    "jurisprudence": {
+      "lignes": 2,
+      "liens": 5
+    },
+    "lots_action": {
+      "lignes": 4,
+      "liens": 10
+    }
+  },
+  "local": {
+    "libelle": "Sous 30 jours, l’équipe sauvegarde doit restaurer une copie isolée du Data Lake de test. Le responsable R&D vérifie l’intégrité des données restaurées et consigne le délai de reprise dans un procès-verbal",
+    "statut": "Corrigée",
+    "gravite": "Moyenne",
+    "objectif_metier": "Protéger les données de continuité industrielle et assurer la sécurité des systèmes d’infrastructure critiques dans le périmètre de recherche",
+    "responsable": "Chef de sécurité informatique",
+    "delai_jours": 180,
+    "preuve_attendue": "Validation par le juridique de l’application des règles NIS2 et de l’analyse des risques liés aux systèmes d’infrastructure critiques",
+    "axes": {
+      "stockage": {
+        "conclusion": "À confirmer",
+        "justification": "L’événement de Colonial Pipeline n’indique pas d’impact direct sur le stockage des données de TotalEnergies",
+        "mesure": "Vérifier l’inventaire des systèmes d’infrastructure critiques et évaluer l’exposition des données sensibles"
+      },
+      "acces_iam": {
+        "conclusion": "À confirmer",
+        "justification": "L’événement ne précise pas d’incident lié à l’accès ou à l’administration des identiters et des autorisations",
+        "mesure": "Revérifier les contrôles d’accès aux systèmes d’infrastructure critiques et appliquer des politiques de sécurité renforcées"
+      },
+      "chiffrement": {
+        "conclusion": "À confirmer",
+        "justification": "L’événement ne mentionne pas d’incident lié à la confidentialité ou à la protection des données sensibles",
+        "mesure": "Valider l’application du chiffrement des données critiques et des systèmes d’infrastructure critiques"
+      },
+      "exfiltration": {
+        "conclusion": "À confirmer",
+        "justification": "L’événement ne décrit pas d’incident lié à l’exfiltration de données ou à la fuite d’informations sensibles",
+        "mesure": "Implementer des contrôles d’exfiltration et des métriques de surveillance des flux de données critiques"
+      }
+    },
+    "applicabilite": "Le cas est utilisé comme cas pédagogique, il ne constitue pas un incident réel. Une revue humaine est obligatoire pour valider l’impact sur le périmètre de recherche.",
+    "limites": [
+      "Le cas est fictif et ne décrit pas d’incident réel chez TotalEnergies",
+      "L’inventaire des systèmes d’infrastructure critiques n’est pas disponible",
+      "L’impact des données sensibles n’est pas confirmé"
+    ],
+    "echanges_agents": [
+      {
+        "execution_id": "a8531789-f2fc-48b8-9d21-17fca93513fe",
+        "emetteur": "Veille",
+        "destinataire": "Data Security",
+        "role": "Qualification de la source",
+        "debut": "2026-12-19T12:22:30.739Z",
+        "fin": "2026-12-19T12:23:01.303Z",
+        "duree_ms": 30564,
+        "modele": "qwen3:4b",
+        "entree": {
+          "source": {
+            "id": "TXT-004",
+            "libelle": "Colonial Pipeline — retour d’expérience sur la continuité",
+            "nature": "Incident sectoriel",
+            "gravite": "Critique",
+            "url": "https://www.energy.gov/ceser/colonial-pipeline-cyber-incident",
+            "date": "2021-05-07",
+            "contenu": "Le Department of Energy rapporte que Colonial Pipeline a arrêté préventivement son réseau d’oléoducs le 7 mai 2021 à la suite d’un rançongiciel. Pour le scénario, examiner les dépendances entre SI, données et continuité industrielle. Cet événement ne décrit pas un incident chez TotalEnergies.",
+            "notion_page_id": "43b7ab09-017b-8111-974c-e6c8cde8aabc",
+            "notion_url": "https://app.notion.com/p/Colonial-Pipeline-retour-d-exp-rience-sur-la-continuit-43b7ab09017b8111974ce6c8cde8aabc",
+            "sync_statut": "Synchronisée"
+          },
+          "contexte": {
+            "entreprise": "TotalEnergies — cas pédagogique",
+            "classification": "Données synthétiques uniquement",
+            "perimetre": "Data Lake sismique, plateforme IA de R&D et cas Smart Grid fictifs",
+            "hypothese_oiv": "Qualification fournie par le TP, sans inventaire des systèmes réels",
+            "echelle_risque": "Vraisemblance et impact de 1 à 5. Score indicatif V × I. Une revue métier est nécessaire.",
+            "budget": "92 000 € estimatifs pour quatre lots. Montants pédagogiques à faire chiffrer.",
+            "strategie": "Protéger le patrimoine de données, maintenir la continuité et permettre les usages IA autorisés."
+          }
+        },
+        "sortie": {
+          "source_id": "TXT-004",
+          "synthese": "Colonial Pipeline a arrêté préventivement son réseau d’oléoducs le 7 mai 2021 après une infection par un logiciel malveillant.",
+          "faits": [
+            "Colonial Pipeline a arrêté préventivement son réseau d’oléoducs le 7 mai 2021",
+            "L’événement est lié à un logiciel malveillant (rançongiciel)",
+            "Le cas est utilisé comme cas pédagogique par TotalEnergies"
+          ],
+          "verification_applicabilite": "L’événement ne décrit pas un incident chez TotalEnergies, il s’agit d’un cas fictif.",
+          "donnees_concernees": [
+            "Réseau d’oléoducs",
+            "Données liées à la continuité industrielle",
+            "Systèmes d’infrastructure critiques"
+          ]
+        },
+        "tokens_entree": 612,
+        "tokens_sortie": 223
+      },
+      {
+        "execution_id": "a8531789-f2fc-48b8-9d21-17fca93513fe",
+        "emetteur": "Data Security",
+        "destinataire": "Contrôle",
+        "role": "Proposition d’exigence",
+        "debut": "2026-12-19T12:23:01.304Z",
+        "fin": "2026-12-19T12:24:47.594Z",
+        "duree_ms": 106290,
+        "modele": "qwen3:4b",
+        "entree": {
+          "veille": {
+            "source_id": "TXT-004",
+            "synthese": "Colonial Pipeline a arrêté préventivement son réseau d’oléoducs le 7 mai 2021 après une infection par un logiciel malveillant.",
+            "faits": [
+              "Colonial Pipeline a arrêté préventivement son réseau d’oléoducs le 7 mai 2021",
+              "L’événement est lié à un logiciel malveillant (rançongiciel)",
+              "Le cas est utilisé comme cas pédagogique par TotalEnergies"
+            ],
+            "verification_applicabilite": "L’événement ne décrit pas un incident chez TotalEnergies, il s’agit d’un cas fictif.",
+            "donnees_concernees": [
+              "Réseau d’oléoducs",
+              "Données liées à la continuité industrielle",
+              "Systèmes d’infrastructure critiques"
+            ]
+          },
+          "source_reference": {
+            "id": "TXT-004",
+            "url": "https://www.energy.gov/ceser/colonial-pipeline-cyber-incident"
+          },
+          "contexte": {
+            "entreprise": "TotalEnergies — cas pédagogique",
+            "classification": "Données synthétiques uniquement",
+            "perimetre": "Data Lake sismique, plateforme IA de R&D et cas Smart Grid fictifs",
+            "hypothese_oiv": "Qualification fournie par le TP, sans inventaire des systèmes réels",
+            "echelle_risque": "Vraisemblance et impact de 1 à 5. Score indicatif V × I. Une revue métier est nécessaire.",
+            "budget": "92 000 € estimatifs pour quatre lots. Montants pédagogiques à faire chiffrer.",
+            "strategie": "Protéger le patrimoine de données, maintenir la continuité et permettre les usages IA autorisés."
+          }
+        },
+        "sortie": {
+          "libelle": "Exigence de protection des données liée à l’incident de Colonial Pipeline",
+          "statut": "À valider",
+          "gravite": "Moyenne",
+          "objectif_metier": "Protéger les données de continuité industrielle et assurer la sécurité des systèmes d’infrastructure critiques dans le périmètre de recherche",
+          "responsable": "Chef de sécurité informatique",
+          "delai_jours": 180,
+          "preuve_attendue": "Validation par le juridique de l’application des règles NIS2 et de l’analyse des risques liés aux systèmes d’infrastructure critiques",
+          "axes": {
+            "stockage": {
+              "conclusion": "À confirmer",
+              "justification": "L’événement de Colonial Pipeline n’indique pas d’impact direct sur le stockage des données de TotalEnergies",
+              "mesure": "Vérifier l’inventaire des systèmes d’infrastructure critiques et évaluer l’exposition des données sensibles"
+            },
+            "acces_iam": {
+              "conclusion": "À confirmer",
+              "justification": "L’événement ne précise pas d’incident lié à l’accès ou à l’administration des identiters et des autorisations",
+              "mesure": "Revérifier les contrôles d’accès aux systèmes d’infrastructure critiques et appliquer des politiques de sécurité renforcées"
+            },
+            "chiffrement": {
+              "conclusion": "À confirmer",
+              "justification": "L’événement ne mentionne pas d’incident lié à la confidentialité ou à la protection des données sensibles",
+              "mesure": "Valider l’application du chiffrement des données critiques et des systèmes d’infrastructure critiques"
+            },
+            "exfiltration": {
+              "conclusion": "À confirmer",
+              "justification": "L’événement ne décrit pas d’incident lié à l’exfiltration de données ou à la fuite d’informations sensibles",
+              "mesure": "Implementer des contrôles d’exfiltration et des métriques de surveillance des flux de données critiques"
+            }
+          },
+          "applicabilite": "Le cas est utilisé comme cas pédagogique, il ne constitue pas un incident réel. Une revue humaine est obligatoire pour valider l’impact sur le périmètre de recherche.",
+          "limites": [
+            "Le cas est fictif et ne décrit pas d’incident réel chez TotalEnergies",
+            "L’inventaire des systèmes d’infrastructure critiques n’est pas disponible",
+            "L’impact des données sensibles n’est pas confirmé"
+          ]
+        },
+        "tokens_entree": 1314,
+        "tokens_sortie": 629
+      },
+      {
+        "execution_id": "a8531789-f2fc-48b8-9d21-17fca93513fe",
+        "emetteur": "Contrôle",
+        "destinataire": "Relecteur humain",
+        "role": "Relecture de la proposition",
+        "debut": "2026-12-19T12:24:47.594Z",
+        "fin": "2026-12-19T12:25:26.561Z",
+        "duree_ms": 38967,
+        "modele": "qwen3:4b",
+        "entree": {
+          "veille": {
+            "source_id": "TXT-004",
+            "synthese": "Colonial Pipeline a arrêté préventivement son réseau d’oléoducs le 7 mai 2021 après une infection par un logiciel malveillant.",
+            "faits": [
+              "Colonial Pipeline a arrêté préventivement son réseau d’oléoducs le 7 mai 2021",
+              "L’événement est lié à un logiciel malveillant (rançongiciel)",
+              "Le cas est utilisé comme cas pédagogique par TotalEnergies"
+            ],
+            "verification_applicabilite": "L’événement ne décrit pas un incident chez TotalEnergies, il s’agit d’un cas fictif.",
+            "donnees_concernees": [
+              "Réseau d’oléoducs",
+              "Données liées à la continuité industrielle",
+              "Systèmes d’infrastructure critiques"
+            ]
+          },
+          "source": {
+            "id": "TXT-004",
+            "libelle": "Colonial Pipeline — retour d’expérience sur la continuité",
+            "nature": "Incident sectoriel",
+            "gravite": "Critique",
+            "url": "https://www.energy.gov/ceser/colonial-pipeline-cyber-incident",
+            "date": "2021-05-07",
+            "contenu": "Le Department of Energy rapporte que Colonial Pipeline a arrêté préventivement son réseau d’oléoducs le 7 mai 2021 à la suite d’un rançongiciel. Pour le scénario, examiner les dépendances entre SI, données et continuité industrielle. Cet événement ne décrit pas un incident chez TotalEnergies.",
+            "notion_page_id": "43b7ab09-017b-8111-974c-e6c8cde8aabc",
+            "notion_url": "https://app.notion.com/p/Colonial-Pipeline-retour-d-exp-rience-sur-la-continuit-43b7ab09017b8111974ce6c8cde8aabc",
+            "sync_statut": "Synchronisée"
+          },
+          "proposition": {
+            "libelle": "Exigence de protection des données liée à l’incident de Colonial Pipeline",
+            "statut": "À valider",
+            "gravite": "Moyenne",
+            "objectif_metier": "Protéger les données de continuité industrielle et assurer la sécurité des systèmes d’infrastructure critiques dans le périmètre de recherche",
+            "responsable": "Chef de sécurité informatique",
+            "delai_jours": 180,
+            "preuve_attendue": "Validation par le juridique de l’application des règles NIS2 et de l’analyse des risques liés aux systèmes d’infrastructure critiques",
+            "axes": {
+              "stockage": {
+                "conclusion": "À confirmer",
+                "justification": "L’événement de Colonial Pipeline n’indique pas d’impact direct sur le stockage des données de TotalEnergies",
+                "mesure": "Vérifier l’inventaire des systèmes d’infrastructure critiques et évaluer l’exposition des données sensibles"
+              },
+              "acces_iam": {
+                "conclusion": "À confirmer",
+                "justification": "L’événement ne précise pas d’incident lié à l’accès ou à l’administration des identiters et des autorisations",
+                "mesure": "Revérifier les contrôles d’accès aux systèmes d’infrastructure critiques et appliquer des politiques de sécurité renforcées"
+              },
+              "chiffrement": {
+                "conclusion": "À confirmer",
+                "justification": "L’événement ne mentionne pas d’incident lié à la confidentialité ou à la protection des données sensibles",
+                "mesure": "Valider l’application du chiffrement des données critiques et des systèmes d’infrastructure critiques"
+              },
+              "exfiltration": {
+                "conclusion": "À confirmer",
+                "justification": "L’événement ne décrit pas d’incident lié à l’exfiltration de données ou à la fuite d’informations sensibles",
+                "mesure": "Implementer des contrôles d’exfiltration et des métriques de surveillance des flux de données critiques"
+              }
+            },
+            "applicabilite": "Le cas est utilisé comme cas pédagogique, il ne constitue pas un incident réel. Une revue humaine est obligatoire pour valider l’impact sur le périmètre de recherche.",
+            "limites": [
+              "Le cas est fictif et ne décrit pas d’incident réel chez TotalEnergies",
+              "L’inventaire des systèmes d’infrastructure critiques n’est pas disponible",
+              "L’impact des données sensibles n’est pas confirmé"
+            ]
+          }
+        },
+        "sortie": {
+          "avis": "Réserves à examiner",
+          "justification": "L’événement est fictif et ne décrit pas d’incident réel chez TotalEnergies. Les mesures proposées sont trop larges et ne sont pas étayées par l’incident. L’impact des données sensibles n’est pas confirmé. Une revue humaine est nécessaire pour valider l’application aux systèmes réels.",
+          "points_a_verifier": [
+            "L’incident est-il réel ?",
+            "L’impact sur les données sensibles est-il confirmé ?",
+            "Les mesures sont-elles adaptées aux systèmes réels ?",
+            "La continuité industrielle est-elle vraiment concernée ?"
+          ]
+        },
+        "tokens_entree": 1192,
+        "tokens_sortie": 155
+      }
+    ],
+    "controle_agent": {
+      "avis": "Réserves à examiner",
+      "justification": "L’événement est fictif et ne décrit pas d’incident réel chez TotalEnergies. Les mesures proposées sont trop larges et ne sont pas étayées par l’incident. L’impact des données sensibles n’est pas confirmé. Une revue humaine est nécessaire pour valider l’application aux systèmes réels.",
+      "points_a_verifier": [
+        "L’incident est-il réel ?",
+        "L’impact sur les données sensibles est-il confirmé ?",
+        "Les mesures sont-elles adaptées aux systèmes réels ?",
+        "La continuité industrielle est-elle vraiment concernée ?"
+      ]
+    },
+    "execution_id": "a8531789-f2fc-48b8-9d21-17fca93513fe",
+    "modele": "qwen3:4b",
+    "id": "EXG-07a5a098",
+    "textes": [
+      "TXT-004"
+    ],
+    "libelle_initial": "Exigence de protection des données liée à l’incident de Colonial Pipeline",
+    "generation_key": "revue-groupe-20261219",
+    "revision": 1,
+    "commentaire_relecteur": "L’exigence initiale reste trop générale. Nous souhaitons vérifier concrètement la capacité de reprise des traitements IA en cas d’incident, avec un responsable identifié et une preuve de réalisation.",
+    "relecteur": "Yannick sanon",
+    "origine": "SDK Vercel — modèle réel",
+    "skill_sha256": "f2d41acbd8088a0208312d75d112388e68d8c856eb9c08a994962c362f5cb5fc",
+    "cree_le": "2026-12-19T12:25:26.563Z",
+    "sync_statut": "Synchronisée",
+    "notion_page_id": "43b7ab09-017b-811c-be17-e61efd3a639d",
+    "notion_url": "https://app.notion.com/p/Sous-30-jours-l-quipe-sauvegarde-doit-restaurer-une-copie-isol-e-du-Data-Lake-de-test-Le-responsa-43b7ab09017b811cbe17e61efd3a639d",
+    "sync_erreur": "",
+    "sync_date": "2026-12-19T12:44:14.447Z",
+    "revue_le": "2026-12-19T12:44:13.829Z"
+  },
+  "notion": {
+    "page_id": "43b7ab09-017b-811c-be17-e61efd3a639d",
+    "url": "https://app.notion.com/p/Sous-30-jours-l-quipe-sauvegarde-doit-restaurer-une-copie-isol-e-du-Data-Lake-de-test-Le-responsa-43b7ab09017b811cbe17e61efd3a639d",
+    "libelle": "Sous 30 jours, l’équipe sauvegarde doit restaurer une copie isolée du Data Lake de test. Le responsable R&D vérifie l’intégrité des données restaurées et consigne le délai de reprise dans un procès-verbal",
+    "statut": "Corrigée",
+    "commentaire": "L’exigence initiale reste trop générale. Nous souhaitons vérifier concrètement la capacité de reprise des traitements IA en cas d’incident, avec un responsable identifié et une preuve de réalisation.",
+    "revision": 1,
+    "relecteur": "Yannick sanon",
+    "id": "EXG-07a5a098"
+  },
+  "historique": [
+    {
+      "action": "décision humaine",
+      "exigence_id": "EXG-07a5a098",
+      "date": "2026-12-19T12:44:13.829Z",
+      "relecteur": "Yannick sanon",
+      "avant": {
+        "libelle": "Exigence de protection des données liée à l’incident de Colonial Pipeline",
+        "statut": "À valider",
+        "revision": 0
+      },
+      "apres": {
+        "libelle": "Sous 30 jours, l’équipe sauvegarde doit restaurer une copie isolée du Data Lake de test. Le responsable R&D vérifie l’intégrité des données restaurées et consigne le délai de reprise dans un procès-verbal",
+        "statut": "Corrigée",
+        "revision": 1
+      },
+      "commentaire": "L’exigence initiale reste trop générale. Nous souhaitons vérifier concrètement la capacité de reprise des traitements IA en cas d’incident, avec un responsable identifié et une preuve de réalisation."
+    }
+  ],
+  "concordance": true
+}

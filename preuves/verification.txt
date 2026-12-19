@@ -1,0 +1,4 @@
+Textes et matrices OK
+Pilotage et échéances OK
+Validation humaine OK
+['Concordance confirmée par une nouvelle lecture de Notion.']
