@@ -1,5 +1,10 @@
 # Agent de stratégie et d’alignement cyber
 
+## [Dépôt GitHub du groupe](https://github.com/shamir777S/totalenergies-agent-cyber/tree/yannick-gouvernance)
+
+**Branche du rendu · `yannick-gouvernance`**  
+<https://github.com/shamir777S/totalenergies-agent-cyber/tree/yannick-gouvernance>
+
 Nous sommes Yannick SANON, Youssef Bouazza et Amine Boulemzzaoud, étudiants en M2 Gouvernance de la cybersécurité à EPITA. Nous développons ce projet dans le cadre du TP sur TotalEnergies. Notre objectif est de passer d’une alerte de veille à une exigence de protection des données, puis à une décision humaine traçable.
 
 ## Accéder directement aux résultats
